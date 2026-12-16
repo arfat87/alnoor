@@ -1,0 +1,41 @@
+:root {
+  /* Core Brand Palette */
+  --color-maroon: #5B1A2B;
+  --color-maroon-hover: #471321;
+  --color-cream: #FAF4EA;
+  --color-surface: #FFFDF8;
+  --color-ink: #2B1A1E;
+  --color-muted: #5A4A4E;
+  --color-gold-dark: #7A5518;
+  --color-gold-light: #D9B26A;
+  --color-soft-cream: #F3E3C3;
+  --color-soft-sand: #E8D9C4;
+  --color-border-cream: #E6D8C2;
+  --color-border-maroon: #8A4A5A;
+  --color-border-footer: #4A3438;
+
+  /* Category & Product Swatches */
+  --swatch-khaddar: #EFE0CE;
+  --swatch-chiffon: #E8D3D6;
+  --swatch-cotton: #E4E0CC;
+  --swatch-kurti: #DCD6E0;
+  --swatch-shawl: #F1DDC9;
+  --swatch-men-kids: #D9E2DD;
+
+  /* Semantic Status Colors */
+  --color-success: #245B3E;
+  --color-warning: #8A5A12;
+  --color-danger: #9B2226;
+
+  /* Typography */
+  --font-hero: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'Inter', Arial, sans-serif;
+
+  /* Layout & Geometry */
+  --container-max: 1200px;
+  --gutter: 24px;
+  --radius-editorial: 0px;
+  --radius-arch: 999px 999px 0 0;
+  --btn-height: 48px;
+}
