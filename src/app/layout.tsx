@@ -1,7 +1,11 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import '@/styles/tokens.css';
 import '@/styles/fonts.css';
 import '@/styles/globals.css';
+
+export const viewport: Viewport = {
+  themeColor: '#5B1A2B',
+};
 
 export const metadata: Metadata = {
   title: {
@@ -10,6 +14,11 @@ export const metadata: Metadata = {
   },
   description:
     'Light, grace and a little drama. Shop Pakistani-style khaddar, chiffon, Swiss lawn, kurti sets and winter shawls — designed in the Pakistani style, made in India, delivered pan-India with COD & UPI.',
+  manifest: '/manifest.webmanifest',
+  icons: {
+    icon: '/icons/icon-192.png',
+    apple: '/icons/icon-192.png',
+  },
 };
 
 export default function RootLayout({

@@ -16,6 +16,8 @@ function buildCspHeader(): string {
     "font-src 'self' data:",
     "connect-src 'self' https://checkout.razorpay.com https://api.razorpay.com https://lumberjack.razorpay.com https://*.supabase.co",
     "frame-src 'self' https://checkout.razorpay.com https://api.razorpay.com",
+    "worker-src 'self'",
+    "manifest-src 'self'",
     "object-src 'none'",
     "base-uri 'self'",
     "form-action 'self'",

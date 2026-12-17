@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { PwaInstallButton } from './PwaInstallButton';
 
 export interface HeaderProps {
   cartCount: number;
@@ -135,6 +136,7 @@ export function Header({ cartCount, wishlistCount, onOpenCart }: HeaderProps) {
           </nav>
 
           <div className="header-icons">
+            <PwaInstallButton />
             <Link href="/search" className="icon-btn" aria-label="Search">
               <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
                 <circle cx="11" cy="11" r="7" />

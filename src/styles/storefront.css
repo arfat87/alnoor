@@ -137,6 +137,32 @@
   color: var(--color-maroon);
 }
 
+/* PWA Install Button */
+.pwa-install-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 12px;
+  margin-right: 4px;
+  background-color: var(--color-maroon);
+  color: var(--color-cream);
+  border: 1px solid var(--color-gold-light);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  transition: background-color 0.16s ease, opacity 0.16s ease;
+}
+
+.pwa-install-btn:hover:not(:disabled) {
+  background-color: var(--color-maroon-hover);
+}
+
+.pwa-install-btn[hidden] {
+  display: none !important;
+}
+
 .icon-btn {
   position: relative;
   display: inline-flex;
@@ -2048,6 +2074,17 @@
   .header-icons .icon-btn {
     width: 36px;
     height: 36px;
+  }
+
+  .pwa-install-btn {
+    height: 32px;
+    padding: 0 8px;
+    margin-right: 2px;
+    font-size: 11px;
+  }
+
+  .pwa-install-label {
+    display: none;
   }
 
   .header-icons .icon-badge {
