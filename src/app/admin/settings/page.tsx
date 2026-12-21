@@ -181,6 +181,52 @@ export default function AdminSettingsPage() {
 
         <div className="surface-card" style={{ display: 'grid', gap: 14 }}>
           <h2 className="font-display" style={{ fontSize: 24, color: 'var(--color-maroon)' }}>
+            Footer Branding &amp; Tagline
+          </h2>
+          <p style={{ fontSize: 13, color: 'var(--color-muted)', marginTop: -6 }}>
+            Appears in the dark footer below your Store Name wordmark across every storefront page.
+          </p>
+          <div className="form-group">
+            <label className="form-label">Footer Tagline (below brand name)</label>
+            <textarea
+              className="form-textarea"
+              rows={2}
+              value={
+                settings.footer_tagline ??
+                'Designed in the Pakistani style · Made in India. Dispatched pan-India from Surat, Gujarat.'
+              }
+              onChange={(e) => setField('footer_tagline', e.target.value)}
+              placeholder="Designed in the Pakistani style · Made in India. Dispatched pan-India from Surat, Gujarat."
+            />
+          </div>
+          <div className="admin-grid-2">
+            <div className="form-group">
+              <label className="form-label">Footer Bottom Copyright Line</label>
+              <input
+                className="form-input"
+                value={
+                  settings.footer_copyright ??
+                  '© 2026 ALNOOR India · Designed in the Pakistani style · Made in India'
+                }
+                onChange={(e) => setField('footer_copyright', e.target.value)}
+              />
+            </div>
+            <div className="form-group">
+              <label className="form-label">Footer Bottom Payment &amp; Compliance Note</label>
+              <input
+                className="form-input"
+                value={
+                  settings.footer_payment_note ??
+                  'UPI · Cards · Net Banking · Cash on Delivery · GST Compliant'
+                }
+                onChange={(e) => setField('footer_payment_note', e.target.value)}
+              />
+            </div>
+          </div>
+        </div>
+
+        <div className="surface-card" style={{ display: 'grid', gap: 14 }}>
+          <h2 className="font-display" style={{ fontSize: 24, color: 'var(--color-maroon)' }}>
             Grievance Officer (India Consumer Protection E-Commerce Rules)
           </h2>
           <div className="admin-grid-2">

@@ -14,6 +14,10 @@ import {
 } from './storefront-events';
 
 export interface StorefrontChromeProps {
+  storeName?: string;
+  footerTagline?: string;
+  footerCopyright?: string;
+  footerPaymentNote?: string;
   announcementText: string;
   announcementHref?: string;
   whatsappNumber: string;
@@ -24,6 +28,10 @@ export interface StorefrontChromeProps {
 }
 
 export function StorefrontChrome({
+  storeName,
+  footerTagline,
+  footerCopyright,
+  footerPaymentNote,
   announcementText,
   announcementHref,
   whatsappNumber,
@@ -106,7 +114,14 @@ export function StorefrontChrome({
 
       <main className="storefront-main">{children}</main>
 
-      <Footer whatsappNumber={whatsappNumber} supportEmail={supportEmail} />
+      <Footer
+        storeName={storeName}
+        footerTagline={footerTagline}
+        footerCopyright={footerCopyright}
+        footerPaymentNote={footerPaymentNote}
+        whatsappNumber={whatsappNumber}
+        supportEmail={supportEmail}
+      />
 
       <MobileStickyBar
         cartCount={cartCount}

@@ -83,6 +83,10 @@ export default async function StorefrontLayout({
 
   return (
     <StorefrontChrome
+      storeName={settings.store_name || 'ALNOOR'}
+      footerTagline={settings.footer_tagline}
+      footerCopyright={settings.footer_copyright}
+      footerPaymentNote={settings.footer_payment_note}
       announcementText={announcementText}
       announcementHref={announcementHref}
       whatsappNumber={settings.whatsapp_number || '919876543210'}

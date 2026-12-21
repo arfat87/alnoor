@@ -41,6 +41,9 @@ export const PUBLIC_SETTING_KEYS = [
   'grievance_officer_email',
   'grievance_officer_phone',
   'grievance_address',
+  'footer_tagline',
+  'footer_copyright',
+  'footer_payment_note',
 ] as const;
 
 export const SENSITIVE_SETTING_KEYS = [

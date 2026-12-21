@@ -2,11 +2,29 @@ import Link from 'next/link';
 import { buildWhatsAppLink } from '@/lib/adapters/whatsapp';
 
 export interface FooterProps {
+  storeName?: string;
+  footerTagline?: string;
+  footerCopyright?: string;
+  footerPaymentNote?: string;
   whatsappNumber: string;
   supportEmail: string;
 }
 
-export function Footer({ whatsappNumber, supportEmail }: FooterProps) {
+const DEFAULT_FOOTER_TAGLINE =
+  'Designed in the Pakistani style · Made in India. Dispatched pan-India from Surat, Gujarat.';
+const DEFAULT_FOOTER_COPYRIGHT =
+  '© 2026 ALNOOR India · Designed in the Pakistani style · Made in India';
+const DEFAULT_FOOTER_PAYMENT_NOTE =
+  'UPI · Cards · Net Banking · Cash on Delivery · GST Compliant';
+
+export function Footer({
+  storeName = 'ALNOOR',
+  footerTagline,
+  footerCopyright,
+  footerPaymentNote,
+  whatsappNumber,
+  supportEmail,
+}: FooterProps) {
   const displayWa = whatsappNumber.startsWith('91') && whatsappNumber.length === 12
     ? `+91 ${whatsappNumber.slice(2, 7)} ${whatsappNumber.slice(7)}`
     : whatsappNumber;
@@ -20,9 +38,9 @@ export function Footer({ whatsappNumber, supportEmail }: FooterProps) {
     <footer className="storefront-footer no-print">
       <div className="footer-inner">
         <div className="footer-brand">
-          <div className="footer-wordmark">ALNOOR</div>
+          <div className="footer-wordmark">{storeName || 'ALNOOR'}</div>
           <p className="footer-tagline">
-            Designed in the Pakistani style · Made in India. Dispatched pan-India from Surat, Gujarat.
+            {footerTagline?.trim() || DEFAULT_FOOTER_TAGLINE}
           </p>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
             <a
@@ -74,8 +92,8 @@ export function Footer({ whatsappNumber, supportEmail }: FooterProps) {
       </div>
 
       <div className="footer-bottom">
-        <span>© 2026 ALNOOR India · Designed in the Pakistani style · Made in India</span>
-        <span>UPI · Cards · Net Banking · Cash on Delivery · GST Compliant</span>
+        <span>{footerCopyright?.trim() || DEFAULT_FOOTER_COPYRIGHT}</span>
+        <span>{footerPaymentNote?.trim() || DEFAULT_FOOTER_PAYMENT_NOTE}</span>
       </div>
     </footer>
   );
