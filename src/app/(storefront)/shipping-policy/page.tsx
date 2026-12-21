@@ -8,7 +8,7 @@ export const dynamic = 'force-dynamic';
 export const metadata: Metadata = {
   title: 'Shipping Policy | ALNOOR',
   description:
-    'Pan-India shipping from Surat, Gujarat. Free shipping above ₹1,499, Cash on Delivery up to ₹5,000, and courier delivery SLAs.',
+    'Pan-India shipping from Kolkata, West Bengal. Free shipping above ₹1,499, Cash on Delivery up to ₹5,000, and courier delivery SLAs.',
 };
 
 export default async function ShippingPolicyPage() {
@@ -44,7 +44,7 @@ export default async function ShippingPolicyPage() {
           Shipping &amp; Cash on Delivery Policy
         </h1>
         <p style={{ color: 'var(--color-muted)', marginTop: '6px' }}>
-          All orders are quality-checked, GST-billed, and dispatched directly from {settings.dispatch_city || 'Surat'}, {settings.dispatch_state || 'Gujarat'}.
+          All orders are quality-checked, GST-billed, and dispatched directly from {settings.dispatch_city || 'Kolkata'}, {settings.dispatch_state || 'West Bengal'}.
         </p>
       </div>
 
@@ -65,7 +65,7 @@ export default async function ShippingPolicyPage() {
             24–48 Hours
           </h2>
           <p style={{ fontSize: '14px', color: 'var(--color-muted)', marginTop: '6px' }}>
-            {policy.dispatchWindow || '24–48 business hours from Surat, Gujarat'}.
+            {policy.dispatchWindow || '24–48 business hours from Kolkata, West Bengal'}.
           </p>
         </div>
 
@@ -88,7 +88,7 @@ export default async function ShippingPolicyPage() {
           We ship via trusted Indian carriers including <strong>Delhivery</strong>, <strong>Blue Dart</strong>, <strong>DTDC</strong>, and <strong>Xpressbees</strong>.
         </p>
         <ul style={{ paddingLeft: '20px', listStyle: 'disc', display: 'grid', gap: '6px', color: 'var(--color-muted)' }}>
-          <li><strong>Gujarat &amp; West India:</strong> 1–3 business days</li>
+          <li><strong>West Bengal &amp; East India:</strong> 1–3 business days</li>
           <li><strong>Metro Cities (Mumbai, Delhi NCR, Bengaluru, Hyderabad, Chennai, Kolkata):</strong> 2–5 business days</li>
           <li><strong>North, South &amp; East India:</strong> 3–6 business days</li>
           <li><strong>North-East &amp; J&amp;K:</strong> 5–9 business days (remote zone surcharge may apply by pincode; prepaid only on select pincodes)</li>

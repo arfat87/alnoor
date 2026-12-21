@@ -43,7 +43,7 @@ const GST_STATE_CODES: Record<string, string> = {
 
 function formatStateWithCode(state: string): string {
   const clean = (state || '').trim();
-  if (!clean) return '24 - Gujarat';
+  if (!clean) return '19 - West Bengal';
   const code = GST_STATE_CODES[normalizeStateName(clean)];
   return code ? `${code} - ${clean}` : clean;
 }
@@ -79,7 +79,7 @@ export function AdminPrintInvoice({
     normalizeStateName(order.dispatch_state) === normalizeStateName(order.shipping_state);
   const gstInvoiceNumber = formatGstInvoiceNumber(order.order_number, order.created_at);
   const legalEntityName = store.legal_entity_name || 'ALNOOR Ethnic Wear';
-  const dispatchState = store.dispatch_state || order.dispatch_state || 'Gujarat';
+  const dispatchState = store.dispatch_state || order.dispatch_state || 'West Bengal';
   const dispatchStateLabel = formatStateWithCode(dispatchState);
   const placeOfSupplyLabel = formatStateWithCode(order.shipping_state);
 
@@ -127,7 +127,7 @@ export function AdminPrintInvoice({
               Designed in the Pakistani style · Made in India
             </div>
             <div style={{ fontSize: 12, marginTop: 6 }}>
-              Dispatch: {store.dispatch_city || 'Surat'}, {dispatchStateLabel}
+              Dispatch: {store.dispatch_city || 'Kolkata'}, {dispatchStateLabel}
               {store.grievance_address ? ` · ${store.grievance_address}` : ''}
             </div>
             {mode === 'invoice' && (
@@ -376,7 +376,7 @@ export function AdminPrintInvoice({
         ) : (
           <div style={{ fontSize: 12, color: 'var(--color-muted)' }}>
             Total Units: {items.reduce((sum, i) => sum + i.quantity, 0)} · Country of Origin: India ·
-            Quality Checked by ALNOOR Dispatch Atelier ({store.dispatch_city || 'Surat'}).
+            Quality Checked by ALNOOR Dispatch Atelier ({store.dispatch_city || 'Kolkata'}).
           </div>
         )}
       </div>

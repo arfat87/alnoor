@@ -48,7 +48,7 @@ export function buildCodConfirmWhatsAppLink(params: {
 }): string {
   const message = [
     `Hello ${params.customerName || 'there'}, thank you for shopping with ALNOOR!`,
-    `Please confirm your Cash on Delivery order ${params.orderNumber} for ₹${params.total} so we can dispatch it from Surat.`,
+    `Please confirm your Cash on Delivery order ${params.orderNumber} for ₹${params.total} so we can dispatch it from Kolkata.`,
     `Reply YES to confirm your COD order.`,
   ].join('\n');
 
@@ -77,7 +77,7 @@ export function buildOrderTrackingWhatsAppLink(params: {
   trackingUrl: string;
 }): string {
   const parts = [
-    `Your ALNOOR order ${params.orderNumber} has been dispatched from Surat!`,
+    `Your ALNOOR order ${params.orderNumber} has been dispatched from Kolkata!`,
   ];
   if (params.awbNumber) {
     parts.push(`AWB Number: ${params.awbNumber}`);

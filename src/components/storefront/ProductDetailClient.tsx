@@ -321,7 +321,7 @@ export function ProductDetailClient({
                       {product.fabric} · {product.work}
                     </h3>
                     <p style={{ fontSize: 14, color: 'var(--color-soft-sand)' }}>
-                      {product.pieces}. Inspected and dispatched from Surat, India in breathable
+                      {product.pieces}. Inspected and dispatched from Kolkata, India in breathable
                       garment packaging.
                     </p>
                     <button
@@ -591,7 +591,7 @@ export function ProductDetailClient({
               backgroundColor: 'var(--color-cream)',
             }}
           >
-            <div>✓ Dispatched within 24–48 business hours from Surat, Gujarat</div>
+            <div>✓ Dispatched within 24–48 business hours from Kolkata, West Bengal</div>
             <div>✓ Free pan-India shipping on orders ₹1,499+ · Extra 5% off Prepaid UPI/Card</div>
             <div>
               ✓ 7-day easy size exchange (first exchange free).{' '}
@@ -691,7 +691,7 @@ export function ProductDetailClient({
               {activeTab === 'shipping' && (
                 <div style={{ display: 'grid', gap: 10, fontSize: 14 }}>
                   <p>
-                    Orders are dispatched from Surat, Gujarat within 24–48 hours via Delhivery,
+                    Orders are dispatched from Kolkata, West Bengal within 24–48 hours via Delhivery,
                     Blue Dart, DTDC, or Xpressbees. Free shipping on orders ₹1,499+.
                   </p>
                   <p style={{ color: 'var(--color-muted)' }}>
@@ -796,7 +796,7 @@ export function ProductDetailClient({
                   required
                   value={reviewerCity}
                   onChange={(e) => setReviewerCity(e.target.value)}
-                  placeholder="Lucknow"
+                  placeholder="Kolkata"
                 />
               </div>
             </div>

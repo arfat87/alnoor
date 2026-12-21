@@ -189,7 +189,7 @@ CREATE TABLE IF NOT EXISTS orders (
   shipping_city TEXT NOT NULL,
   shipping_state TEXT NOT NULL,
   shipping_pincode TEXT NOT NULL,
-  dispatch_state TEXT NOT NULL DEFAULT 'Gujarat',
+  dispatch_state TEXT NOT NULL DEFAULT 'West Bengal',
   status TEXT NOT NULL CHECK(status IN (
     'Pending Payment',
     'Placed (COD Unconfirmed)',

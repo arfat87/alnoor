@@ -92,7 +92,7 @@ export function calculateCartTotals(params: {
   now?: Date;
 }): PricingBreakdown {
   const { items, paymentMethod, coupon, shippingState, settings } = params;
-  const dispatchState = settings.dispatch_state || 'Gujarat';
+  const dispatchState = settings.dispatch_state || 'West Bengal';
   const now = params.now ?? new Date();
 
   const subtotal = round2(

@@ -21,7 +21,7 @@ export default async function PrivacyPolicyPage() {
   const grievancePhone =
     settings.grievance_officer_phone || settings.whatsapp_number || '919876543210';
   const grievanceAddress =
-    settings.grievance_address || 'Ring Road Textile Market, Surat, Gujarat 395002';
+    settings.grievance_address || 'Kolkata, West Bengal 700001';
 
   return (
     <div className="container" style={{ paddingBlock: '48px 80px', maxWidth: '840px', display: 'grid', gap: '24px' }}>

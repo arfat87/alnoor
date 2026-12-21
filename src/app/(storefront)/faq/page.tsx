@@ -29,7 +29,7 @@ export default function FaqPage() {
             Still have a question?
           </h2>
           <p style={{ fontSize: '14px', color: 'var(--color-muted)' }}>
-            Message our Surat concierge on WhatsApp or send an inquiry via our contact form.
+            Message our Kolkata concierge on WhatsApp or send an inquiry via our contact form.
           </p>
         </div>
         <Link href="/contact" className="btn btn-primary">

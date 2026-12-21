@@ -110,7 +110,7 @@ export async function POST(request: NextRequest) {
     const shippingState = parsed.shippingState.trim() || pincodeInfo.state;
     const shippingName = parsed.shippingName?.trim() || parsed.customerName;
     const shippingPhone = parsed.shippingPhone || parsed.customerPhone;
-    const dispatchState = settings.dispatch_state || 'Gujarat';
+    const dispatchState = settings.dispatch_state || 'West Bengal';
     const isPrepaid = isPrepaidMethod(parsed.paymentMethod);
 
     const privacyConsent =

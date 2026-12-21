@@ -164,7 +164,7 @@ export default function AdminSettingsPage() {
               <label className="form-label">Dispatch City</label>
               <input
                 className="form-input"
-                value={settings.dispatch_city ?? 'Surat'}
+                value={settings.dispatch_city ?? 'Kolkata'}
                 onChange={(e) => setField('dispatch_city', e.target.value)}
               />
             </div>
@@ -172,7 +172,7 @@ export default function AdminSettingsPage() {
               <label className="form-label">Dispatch State (CGST/SGST vs IGST)</label>
               <input
                 className="form-input"
-                value={settings.dispatch_state ?? 'Gujarat'}
+                value={settings.dispatch_state ?? 'West Bengal'}
                 onChange={(e) => setField('dispatch_state', e.target.value)}
               />
             </div>
@@ -193,10 +193,10 @@ export default function AdminSettingsPage() {
               rows={2}
               value={
                 settings.footer_tagline ??
-                'Designed in the Pakistani style · Made in India. Dispatched pan-India from Surat, Gujarat.'
+                'Designed in the Pakistani style · Made in India. Dispatched pan-India from Kolkata, West Bengal.'
               }
               onChange={(e) => setField('footer_tagline', e.target.value)}
-              placeholder="Designed in the Pakistani style · Made in India. Dispatched pan-India from Surat, Gujarat."
+              placeholder="Designed in the Pakistani style · Made in India. Dispatched pan-India from Kolkata, West Bengal."
             />
           </div>
           <div className="admin-grid-2">

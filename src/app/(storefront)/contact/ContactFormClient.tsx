@@ -56,7 +56,7 @@ export default function ContactFormClient() {
           : '';
       setTicketRef(refId);
       setSuccessMsg(
-        data.message || 'Thank you for contacting ALNOOR. Our Surat team will reply shortly.'
+        data.message || 'Thank you for contacting ALNOOR. Our Kolkata team will reply shortly.'
       );
       setName('');
       setPhone('');

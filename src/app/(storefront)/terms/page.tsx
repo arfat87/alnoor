@@ -20,7 +20,7 @@ export default async function TermsPage() {
           Terms &amp; Conditions
         </h1>
         <p style={{ color: 'var(--color-muted)', marginTop: '6px', fontSize: '14px' }}>
-          Operated from {settings.dispatch_city || 'Surat'}, {settings.dispatch_state || 'Gujarat'} · GSTIN {settings.gstin || '24AABCA9999K1Z5'}
+          Operated from {settings.dispatch_city || 'Kolkata'}, {settings.dispatch_state || 'West Bengal'} · GSTIN {settings.gstin || '24AABCA9999K1Z5'}
         </p>
       </div>
 
@@ -48,7 +48,7 @@ export default async function TermsPage() {
             3. Returns, Exchanges &amp; Governing Law
           </h2>
           <p style={{ color: 'var(--color-muted)' }}>
-            Returns and exchanges are governed by our {settings.return_window_days || '7'}-day policy; unstitched fabric sets must be uncut, unwashed, and unused. All disputes are subject to the exclusive jurisdiction of courts in Surat, Gujarat, India.
+            Returns and exchanges are governed by our {settings.return_window_days || '7'}-day policy; unstitched fabric sets must be uncut, unwashed, and unused. All disputes are subject to the exclusive jurisdiction of courts in Kolkata, West Bengal, India.
           </p>
         </section>
       </div>

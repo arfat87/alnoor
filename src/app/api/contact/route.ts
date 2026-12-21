@@ -44,7 +44,7 @@ export async function POST(request: NextRequest) {
       {
         ok: true,
         id: Number(res.lastInsertRowid),
-        message: 'Thank you for contacting ALNOOR. Our Surat team will reply shortly.',
+        message: 'Thank you for contacting ALNOOR. Our Kolkata team will reply shortly.',
       },
       { status: 201 }
     );

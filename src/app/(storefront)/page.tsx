@@ -100,7 +100,7 @@ export default async function HomePage() {
           'Cash on Delivery up to ₹5,000',
           '5% off UPI, cards & net banking',
           '7-day easy size exchange',
-          'Pan-India delivery from Surat',
+          'Pan-India delivery from Kolkata',
         ];
 
   const brandStory = (blocks.brand_story ?? {}) as {
@@ -154,7 +154,7 @@ export default async function HomePage() {
 
   return (
     <>
-      {/* 1. Editorial Hero with 4:5 Arched Frame, Offer Hook & Surat Atelier Craft Card */}
+      {/* 1. Editorial Hero with 4:5 Arched Frame, Offer Hook & Kolkata Atelier Craft Card */}
       <div className="hero-band jali-bg">
         <section className="hero-section">
           <div className="hero-copy">
@@ -194,7 +194,7 @@ export default async function HomePage() {
               </div>
               <p className="hero-offer-text">
                 {hero.offerSubtitle ||
-                  'Free Zari Potli on ₹3,999+ · 24-hr Surat dispatch · 7-day exchange'}
+                  'Free Zari Potli on ₹3,999+ · 24-hr Kolkata dispatch · 7-day exchange'}
               </p>
             </div>
           </div>
@@ -234,7 +234,7 @@ export default async function HomePage() {
                   <span className="hero-craft-diamond" aria-hidden="true">
                     ✦
                   </span>
-                  {hero.craftEyebrow || 'Surat Atelier'}
+                  {hero.craftEyebrow || 'Kolkata Atelier'}
                 </div>
                 <p className="hero-craft-badge-copy">
                   {hero.craftCopy ||
@@ -375,7 +375,7 @@ export default async function HomePage() {
             </div>
             <div className="brand-story-meta">
               <span>100% Made in India</span>
-              <span>Surat · Lucknow · Jaipur</span>
+              <span>Kolkata · Digha · Egra</span>
               <span>GST-Compliant Billing</span>
             </div>
           </div>
@@ -388,7 +388,7 @@ export default async function HomePage() {
               },
               {
                 title: 'Fabric first',
-                copy: 'Every yard of khaddar, chiffon and Swiss lawn is inspected before dispatch from Surat.',
+                copy: 'Every yard of khaddar, chiffon and Swiss lawn is inspected before dispatch from Kolkata.',
               },
               {
                 title: 'Easy ordering',
@@ -421,7 +421,7 @@ export default async function HomePage() {
             <div style={{ flex: '1 1 480px', minWidth: 0 }}>
               <p className="eyebrow">Quality Promise</p>
               <h2 className="section-title" style={{ marginTop: 8 }}>
-                {qualityPromise.heading || 'Crafted in Surat, Lucknow & Jaipur'}
+                {qualityPromise.heading || 'Crafted in Kolkata, Digha & Egra'}
               </h2>
               <p style={{ marginTop: 12, color: 'var(--color-muted)', fontSize: 16 }}>
                 {qualityPromise.copy ||

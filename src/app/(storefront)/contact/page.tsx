@@ -8,7 +8,7 @@ export const dynamic = 'force-dynamic';
 export const metadata: Metadata = {
   title: 'Contact Us & Grievance Officer | ALNOOR',
   description:
-    'Reach ALNOOR Customer Care on WhatsApp, email, or via our Surat office. View statutory Indian Grievance Officer contact details.',
+    'Reach ALNOOR Customer Care on WhatsApp, email, or via our Kolkata office. View statutory Indian Grievance Officer contact details.',
 };
 
 export default async function ContactPage() {
@@ -23,7 +23,7 @@ export default async function ContactPage() {
   const grievanceEmail = settings.grievance_officer_email || 'grievance@alnoorindia.in';
   const grievancePhone = settings.grievance_officer_phone || whatsappNum;
   const grievanceAddress =
-    settings.grievance_address || 'Ring Road Textile Market, Surat, Gujarat 395002';
+    settings.grievance_address || 'Kolkata, West Bengal 700001';
 
   const whatsappHref = buildWhatsAppLink(
     whatsappNum,
@@ -38,7 +38,7 @@ export default async function ContactPage() {
           Contact ALNOOR
         </h1>
         <p style={{ color: 'var(--color-muted)', marginTop: '6px', maxWidth: '640px' }}>
-          Questions about sizing, unstitched yardage, bulk festive orders, or an existing shipment? Our Surat team responds Monday to Saturday, 10 AM – 7 PM IST.
+          Questions about sizing, unstitched yardage, bulk festive orders, or an existing shipment? Our Kolkata team responds Monday to Saturday, 10 AM – 7 PM IST.
         </p>
       </div>
 

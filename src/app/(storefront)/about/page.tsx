@@ -8,7 +8,7 @@ export const dynamic = 'force-dynamic';
 export const metadata: Metadata = {
   title: 'About ALNOOR | Designed in the Pakistani Style · Made in India',
   description:
-    'Al Noor means “the light”. Discover our Surat textile heritage, honest India-made origin, and quality checks on khaddar, chiffon, and Swiss lawn.',
+    'Al Noor means “the light”. Discover our Kolkata textile heritage, honest India-made origin, and quality checks on khaddar, chiffon, and Swiss lawn.',
 };
 
 export default async function AboutPage() {
@@ -71,7 +71,7 @@ export default async function AboutPage() {
               Designed in the Pakistani style · Made in India
             </span>
             <h2 className="section-title">
-              {qualityPromise.heading || 'Crafted in Surat, Lucknow & Jaipur'}
+              {qualityPromise.heading || 'Crafted in Kolkata, Digha & Egra'}
             </h2>
             <p style={{ color: 'var(--color-muted)', lineHeight: 1.7 }}>
               {qualityPromise.copy ||
@@ -87,7 +87,7 @@ export default async function AboutPage() {
                   },
                   {
                     title: 'Fabric & Drape Inspection',
-                    copy: 'Each batch of khaddar, chiffon, organza, and Swiss lawn is checked in Surat for weave density, thread finishing, and colour fastness.',
+                    copy: 'Each batch of khaddar, chiffon, organza, and Swiss lawn is checked in Kolkata for weave density, thread finishing, and colour fastness.',
                   },
                   {
                     title: 'Effortless Pan-India Ordering',
@@ -111,7 +111,7 @@ export default async function AboutPage() {
                 Shop All Collections
               </Link>
               <Link href="/contact" className="btn btn-secondary">
-                Visit / Contact Our Surat Team
+                Visit / Contact Our Kolkata Team
               </Link>
             </div>
           </div>
@@ -122,9 +122,9 @@ export default async function AboutPage() {
         <div className="brand-story-inner" style={{ justifyContent: 'space-between', alignItems: 'center' }}>
           <div style={{ maxWidth: '620px' }}>
             <p className="brand-story-eyebrow">Registered Indian Business</p>
-            <h2 className="brand-story-title">Surat Atelier &amp; GST Compliance</h2>
+            <h2 className="brand-story-title">Kolkata Atelier &amp; GST Compliance</h2>
             <p className="brand-story-desc">
-              Dispatched from {settings.dispatch_city || 'Surat'}, {settings.dispatch_state || 'Gujarat'} · GSTIN:{' '}
+              Dispatched from {settings.dispatch_city || 'Kolkata'}, {settings.dispatch_state || 'West Bengal'} · GSTIN:{' '}
               {settings.gstin || '24AABCA9999K1Z5'} · Support: {settings.support_email || 'care@alnoorindia.in'}
             </p>
           </div>

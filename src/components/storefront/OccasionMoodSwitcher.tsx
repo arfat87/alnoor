@@ -46,7 +46,7 @@ const OCCASION_TABS: OccasionTab[] = [
     label: 'Everyday Grace',
     eyebrow: 'Daytime Ease',
     stylistNote:
-      'Breathable Swiss lawn, Lucknowi-inspired chikankari cottons, and crisp stitched kurtis tailored for effortless poise from morning to dusk.',
+      'Breathable Swiss lawn, artisan chikankari cottons, and crisp stitched kurtis tailored for effortless poise from morning to dusk.',
     categories: ['Cotton & Lawn', 'Kurti Sets'],
     ctaLabel: 'Explore Everyday Edit →',
     ctaHref: '/collections/cotton-lawn',

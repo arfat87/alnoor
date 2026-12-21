@@ -240,7 +240,7 @@ export default function CartClient() {
                   </span>
                 ) : (
                   <span style={{ color: 'var(--color-success)' }}>
-                    You qualify for Free Pan-India Shipping from Surat!
+                    You qualify for Free Pan-India Shipping from Kolkata!
                   </span>
                 )}
                 <span style={{ color: 'var(--color-muted)', fontSize: '12px' }}>{progressPct}%</span>

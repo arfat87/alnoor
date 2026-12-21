@@ -95,10 +95,10 @@ export default function ThankYouClient({
           <p style={{ color: 'var(--color-muted)', maxWidth: '520px' }}>
             {displayOrderNumber ? (
               <>
-                Your ALNOOR order <strong style={{ color: 'var(--color-maroon)' }}>{displayOrderNumber}</strong> has been received at our Surat atelier.
+                Your ALNOOR order <strong style={{ color: 'var(--color-maroon)' }}>{displayOrderNumber}</strong> has been received at our Kolkata atelier.
               </>
             ) : (
-              'Your ALNOOR order has been received at our Surat atelier.'
+              'Your ALNOOR order has been received at our Kolkata atelier.'
             )}
           </p>
         </div>

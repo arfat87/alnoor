@@ -8,7 +8,7 @@ const FAQ_GROUPS = [
     items: [
       {
         q: 'Where are ALNOOR suits designed and manufactured?',
-        a: 'Every ALNOOR piece is Designed in the Pakistani style and Made in India—crafted across Surat, Lucknow, and Jaipur ateliers with clear Country of Origin: India labelling and GST billing.',
+        a: 'Every ALNOOR piece is Designed in the Pakistani style and Made in India—crafted across Kolkata, Digha, and Egra ateliers with clear Country of Origin: India labelling and GST billing.',
       },
       {
         q: 'What is included in a 3-piece unstitched suit?',
@@ -29,7 +29,7 @@ const FAQ_GROUPS = [
       },
       {
         q: 'What are the rules for Cash on Delivery (COD)?',
-        a: 'Cash on Delivery is available on serviceable pincodes for orders up to ₹5,000. After placing a COD order, we send a quick WhatsApp confirmation prompt before dispatching from Surat.',
+        a: 'Cash on Delivery is available on serviceable pincodes for orders up to ₹5,000. After placing a COD order, we send a quick WhatsApp confirmation prompt before dispatching from Kolkata.',
       },
       {
         q: 'Do you provide a GST Tax Invoice?',
@@ -42,7 +42,7 @@ const FAQ_GROUPS = [
     items: [
       {
         q: 'How long does delivery take across India?',
-        a: 'Orders ship within 24–48 business hours from Surat, Gujarat via Delhivery, Blue Dart, DTDC, or Xpressbees. Metro deliveries arrive in 2–5 business days, and other Indian cities in 3–6 business days.',
+        a: 'Orders ship within 24–48 business hours from Kolkata, West Bengal via Delhivery, Blue Dart, DTDC, or Xpressbees. Metro deliveries arrive in 2–5 business days, and other Indian cities in 3–6 business days.',
       },
       {
         q: 'What is your return and size exchange policy?',

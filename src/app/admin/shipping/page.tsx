@@ -213,7 +213,7 @@ export default function AdminShippingPage() {
             <label className="form-label">Dispatch City</label>
             <input
               className="form-input"
-              value={settings.dispatch_city ?? 'Surat'}
+              value={settings.dispatch_city ?? 'Kolkata'}
               onChange={(e) => setSettings((s) => ({ ...s, dispatch_city: e.target.value }))}
             />
           </div>
@@ -221,7 +221,7 @@ export default function AdminShippingPage() {
             <label className="form-label">Dispatch State (GST Origin)</label>
             <input
               className="form-input"
-              value={settings.dispatch_state ?? 'Gujarat'}
+              value={settings.dispatch_state ?? 'West Bengal'}
               onChange={(e) => setSettings((s) => ({ ...s, dispatch_state: e.target.value }))}
             />
           </div>

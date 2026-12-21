@@ -1106,7 +1106,7 @@ export default function CheckoutClient({
                     )}
                   </div>
                   <p style={{ fontSize: '13px', color: 'var(--color-muted)' }}>
-                    Dispatched from Surat, Gujarat within 24–48 business hours via{' '}
+                    Dispatched from Kolkata, West Bengal within 24–48 business hours via{' '}
                     <strong>{pincodeInfo?.preferredCourier ?? 'Delhivery'}</strong>. Estimated arrival:{' '}
                     {pincodeInfo ? `${pincodeInfo.etaMin}–${pincodeInfo.etaMax} days` : '3–6 business days'}.
                   </p>
@@ -1277,14 +1277,14 @@ export default function CheckoutClient({
                   </p>
                   <p style={{ fontSize: '13px', color: 'var(--color-muted)' }}>
                     {pricing?.isIntraState
-                      ? 'Intra-state Gujarat GST (CGST + SGST)'
+                      ? 'Intra-state West Bengal GST (CGST + SGST)'
                       : `Inter-state GST (IGST — ${shippingState})`}
                   </p>
                 </div>
               </div>
 
               <div className="alert alert-info" style={{ fontSize: '13px' }}>
-                Every ALNOOR garment is <strong>Designed in the Pakistani style · Made in India</strong> and ships with a GST Tax Invoice from Surat, Gujarat.
+                Every ALNOOR garment is <strong>Designed in the Pakistani style · Made in India</strong> and ships with a GST Tax Invoice from Kolkata, West Bengal.
               </div>
 
               <div style={{ display: 'grid', gap: '10px', padding: '14px', backgroundColor: 'var(--color-cream)', border: '1px solid var(--color-border-cream)' }}>

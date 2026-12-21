@@ -28,12 +28,12 @@ function buildEmailContent(
     case 'order_placed':
       return {
         subject: `ALNOOR Order Confirmed${orderNumber ? ` · ${orderNumber}` : ''}`,
-        html: `<p>Thank you for shopping with <strong>ALNOOR</strong>.</p><p>Your order <strong>${orderNumber}</strong>${total ? ` (${total})` : ''} has been received and is being prepared at our Surat atelier.</p>`,
+        html: `<p>Thank you for shopping with <strong>ALNOOR</strong>.</p><p>Your order <strong>${orderNumber}</strong>${total ? ` (${total})` : ''} has been received and is being prepared at our Kolkata atelier.</p>`,
       };
     case 'order_shipped':
       return {
         subject: `ALNOOR Order Dispatched${orderNumber ? ` · ${orderNumber}` : ''}`,
-        html: `<p>Your ALNOOR order <strong>${orderNumber}</strong> has been dispatched from Surat.</p>${awb ? `<p>AWB Number: <strong>${awb}</strong></p>` : ''}`,
+        html: `<p>Your ALNOOR order <strong>${orderNumber}</strong> has been dispatched from Kolkata.</p>${awb ? `<p>AWB Number: <strong>${awb}</strong></p>` : ''}`,
       };
     case 'return_update':
       return {
@@ -58,11 +58,11 @@ function buildWhatsAppMessage(
 
   switch (eventType) {
     case 'order_placed':
-      return `Assalamu Alaikum from ALNOOR! Your order ${orderNumber}${total ? ` (${total})` : ''} has been placed. We will notify you once dispatched from Surat.`;
+      return `Assalamu Alaikum from ALNOOR! Your order ${orderNumber}${total ? ` (${total})` : ''} has been placed. We will notify you once dispatched from Kolkata.`;
     case 'cod_confirm_prompt':
-      return `ALNOOR COD Verification: Please reply YES to confirm your Cash on Delivery order ${orderNumber}${total ? ` (${total})` : ''} for dispatch from Surat.`;
+      return `ALNOOR COD Verification: Please reply YES to confirm your Cash on Delivery order ${orderNumber}${total ? ` (${total})` : ''} for dispatch from Kolkata.`;
     case 'order_shipped':
-      return `Your ALNOOR order ${orderNumber} has shipped from Surat!${awb ? ` AWB: ${awb}.` : ''}`;
+      return `Your ALNOOR order ${orderNumber} has shipped from Kolkata!${awb ? ` AWB: ${awb}.` : ''}`;
     case 'order_delivered_review':
       return `Your ALNOOR order ${orderNumber} has been delivered! We would love to hear your feedback.`;
     case 'abandoned_cart_reminder':

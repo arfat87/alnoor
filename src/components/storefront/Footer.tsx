@@ -11,7 +11,7 @@ export interface FooterProps {
 }
 
 const DEFAULT_FOOTER_TAGLINE =
-  'Designed in the Pakistani style · Made in India. Dispatched pan-India from Surat, Gujarat.';
+  'Designed in the Pakistani style · Made in India. Dispatched pan-India from Kolkata, West Bengal.';
 const DEFAULT_FOOTER_COPYRIGHT =
   '© 2026 ALNOOR India · Designed in the Pakistani style · Made in India';
 const DEFAULT_FOOTER_PAYMENT_NOTE =
