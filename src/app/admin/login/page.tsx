@@ -1,10 +1,9 @@
 'use client';
 
-import React, { Suspense, useEffect, useState } from 'react';
+import React, { Suspense, useState } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useAdmin } from '@/components/admin/AdminContext';
-import { DEMO_STAFF_ACCOUNTS } from '@/components/admin/admin-utils';
 
 function AdminLoginForm() {
   const router = useRouter();
@@ -16,16 +15,6 @@ function AdminLoginForm() {
   const [password, setPassword] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [showDemoLogin, setShowDemoLogin] = useState(false);
-
-  useEffect(() => {
-    const isProductionLive =
-      process.env.NEXT_PUBLIC_HIDE_DEMO_LOGIN === 'true' ||
-      (typeof window !== 'undefined' &&
-        window.location.protocol === 'https:' &&
-        process.env.NEXT_PUBLIC_ALLOW_DEMO_LOGIN !== 'true');
-    setShowDemoLogin(!isProductionLive);
-  }, []);
 
   const performLogin = async (loginEmail: string, loginPassword: string) => {
     setSubmitting(true);
@@ -94,7 +83,7 @@ function AdminLoginForm() {
               className="form-input"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder={showDemoLogin ? 'owner@alnoorindia.in' : 'staff@alnoorindia.in'}
+              placeholder="staff@alnoorindia.in"
             />
           </div>
 
@@ -109,7 +98,7 @@ function AdminLoginForm() {
               className="form-input"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              placeholder={showDemoLogin ? 'Enter password (demo: Alnoor@2026)' : 'Enter your password'}
+              placeholder="Enter your password"
             />
           </div>
 
@@ -117,52 +106,6 @@ function AdminLoginForm() {
             {submitting ? 'Signing In...' : 'Sign In to Admin Panel'}
           </button>
         </form>
-
-        {showDemoLogin && (
-          <div
-            style={{
-              borderTop: '1px solid var(--color-border-cream)',
-              paddingTop: 16,
-              display: 'grid',
-              gap: 10,
-            }}
-          >
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <span className="eyebrow" style={{ fontSize: 11 }}>
-                Demo Staff Quick-Login
-              </span>
-              <span style={{ fontSize: 12, color: 'var(--color-muted)' }}>
-                Demo pass: <code>Alnoor@2026</code>
-              </span>
-            </div>
-
-            <div style={{ display: 'grid', gap: 6 }}>
-              {DEMO_STAFF_ACCOUNTS.map((acc) => (
-                <button
-                  key={acc.role}
-                  type="button"
-                  className="btn btn-ghost btn-sm"
-                  style={{
-                    justifyContent: 'space-between',
-                    textAlign: 'left',
-                    padding: '8px 12px',
-                    height: 'auto',
-                    minHeight: 40,
-                  }}
-                  onClick={() => {
-                    setEmail(acc.email);
-                    setPassword('Alnoor@2026');
-                  }}
-                >
-                  <span>
-                    <strong style={{ color: 'var(--color-maroon)' }}>{acc.role}</strong> · {acc.email}
-                  </span>
-                  <span style={{ fontSize: 11, color: 'var(--color-muted)' }}>Fill</span>
-                </button>
-              ))}
-            </div>
-          </div>
-        )}
 
         <div style={{ textAlign: 'center', fontSize: 13 }}>
           <Link href="/" style={{ color: 'var(--color-maroon)', textDecoration: 'underline' }}>
