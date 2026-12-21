@@ -352,15 +352,44 @@ export default function AdminSettingsPage() {
               />
             </div>
             <div className="form-group">
-              <label className="form-label">Shiprocket Email</label>
+              <label className="form-label">Shiprocket API Token / Key (masked — recommended)</label>
+              <input
+                type="password"
+                className="form-input"
+                value={settings.shiprocket_api_token ?? ''}
+                onChange={(e) => setField('shiprocket_api_token', e.target.value)}
+                placeholder="Paste Shiprocket Bearer API token"
+              />
+            </div>
+            <div className="form-group">
+              <label className="form-label">Shiprocket Pickup Location Name</label>
+              <input
+                className="form-input"
+                value={settings.shiprocket_pickup_location ?? 'Primary'}
+                onChange={(e) => setField('shiprocket_pickup_location', e.target.value)}
+                placeholder="Primary"
+              />
+            </div>
+            <div className="form-group">
+              <label className="form-label">Shiprocket Channel ID (optional)</label>
+              <input
+                className="form-input"
+                value={settings.shiprocket_channel_id ?? ''}
+                onChange={(e) => setField('shiprocket_channel_id', e.target.value)}
+                placeholder="Leave blank for default adhoc channel"
+              />
+            </div>
+            <div className="form-group">
+              <label className="form-label">Shiprocket API User Email (optional fallback)</label>
               <input
                 className="form-input"
                 value={settings.shiprocket_email ?? ''}
                 onChange={(e) => setField('shiprocket_email', e.target.value)}
+                placeholder="Only needed if not using API Token"
               />
             </div>
             <div className="form-group">
-              <label className="form-label">Shiprocket Password (masked)</label>
+              <label className="form-label">Shiprocket API User Password (optional fallback, masked)</label>
               <input
                 type="password"
                 className="form-input"

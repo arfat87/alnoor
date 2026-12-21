@@ -11,6 +11,9 @@ import type {
 } from '@/types/domain';
 
 interface ShiprocketCredentials {
+  apiToken: string;
+  pickupLocation: string;
+  channelId: string;
   email: string;
   password: string;
 }
@@ -25,12 +28,25 @@ interface CachedShiprocketToken {
 
 let cachedShiprocketToken: CachedShiprocketToken | null = null;
 
+function normalizeBearerToken(raw: string): string {
+  return raw.trim().replace(/^Bearer\s+/i, '').trim();
+}
+
 async function getShiprocketCredentials(db?: AlnoorDb): Promise<ShiprocketCredentials> {
+  const envApiToken = normalizeBearerToken(process.env.SHIPROCKET_API_TOKEN || '');
+  const envPickupLocation = process.env.SHIPROCKET_PICKUP_LOCATION?.trim() || '';
+  const envChannelId = process.env.SHIPROCKET_CHANNEL_ID?.trim() || '';
   const envEmail = process.env.SHIPROCKET_EMAIL?.trim() || '';
   const envPassword = process.env.SHIPROCKET_PASSWORD?.trim() || '';
 
-  if (envEmail && envPassword) {
-    return { email: envEmail, password: envPassword };
+  if (envApiToken) {
+    return {
+      apiToken: envApiToken,
+      pickupLocation: envPickupLocation || 'Primary',
+      channelId: envChannelId,
+      email: envEmail,
+      password: envPassword,
+    };
   }
 
   let settings: Record<string, string> = {};
@@ -41,6 +57,9 @@ async function getShiprocketCredentials(db?: AlnoorDb): Promise<ShiprocketCreden
   }
 
   return {
+    apiToken: normalizeBearerToken(settings.shiprocket_api_token || ''),
+    pickupLocation: envPickupLocation || settings.shiprocket_pickup_location?.trim() || 'Primary',
+    channelId: envChannelId || settings.shiprocket_channel_id?.trim() || '',
     email: envEmail || settings.shiprocket_email?.trim() || '',
     password: envPassword || settings.shiprocket_password?.trim() || '',
   };
@@ -84,8 +103,8 @@ async function getShiprocketAuthToken(
 }
 
 export async function getShiprocketMode(db?: AlnoorDb): Promise<'live' | 'sandbox'> {
-  const { email, password } = await getShiprocketCredentials(db);
-  return email && password ? 'live' : 'sandbox';
+  const { apiToken, email, password } = await getShiprocketCredentials(db);
+  return apiToken || (email && password) ? 'live' : 'sandbox';
 }
 
 interface PrefixRegion {
@@ -592,11 +611,12 @@ export async function createShipmentAwb(input: {
   const estimatedDelivery = getEstimatedDeliveryDate(4);
 
   const db = getDb();
-  const { email, password } = await getShiprocketCredentials(db);
-  const mode: 'live' | 'sandbox' = email && password ? 'live' : 'sandbox';
+  const { apiToken, pickupLocation, channelId, email, password } =
+    await getShiprocketCredentials(db);
+  const mode: 'live' | 'sandbox' = apiToken || (email && password) ? 'live' : 'sandbox';
 
   if (mode === 'live') {
-    const token = await getShiprocketAuthToken(email, password);
+    const token = apiToken || (await getShiprocketAuthToken(email, password));
     const order = await db.get<OrderRow>(
       'SELECT * FROM orders WHERE id = ? LIMIT 1',
       input.orderId
@@ -611,41 +631,47 @@ export async function createShipmentAwb(input: {
       input.orderId
     );
 
+    const payload: Record<string, unknown> = {
+      order_id: order.order_number,
+      order_date: order.created_at.slice(0, 10),
+      pickup_location: pickupLocation || 'Primary',
+      billing_customer_name: order.shipping_name,
+      billing_last_name: '',
+      billing_address: order.shipping_line1,
+      billing_address_2: order.shipping_line2 || '',
+      billing_city: order.shipping_city,
+      billing_pincode: order.shipping_pincode,
+      billing_state: order.shipping_state,
+      billing_country: 'India',
+      billing_email: order.customer_email || 'care@alnoorindia.in',
+      billing_phone: order.shipping_phone,
+      shipping_is_billing: true,
+      order_items: items.map((item) => ({
+        name: item.title,
+        sku: item.sku,
+        units: item.quantity,
+        selling_price: item.unit_price,
+        hsn: item.hsn_code,
+      })),
+      payment_method: order.payment_method === 'COD' ? 'COD' : 'Prepaid',
+      sub_total: order.total,
+      length: 32,
+      breadth: 24,
+      height: 6,
+      weight: 0.7,
+    };
+
+    if (channelId) {
+      payload.channel_id = channelId;
+    }
+
     const createRes = await fetch('https://apiv2.shiprocket.in/v1/external/orders/create/adhoc', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
         Authorization: `Bearer ${token}`,
       },
-      body: JSON.stringify({
-        order_id: order.order_number,
-        order_date: order.created_at.slice(0, 10),
-        pickup_location: 'Primary',
-        billing_customer_name: order.shipping_name,
-        billing_last_name: '',
-        billing_address: order.shipping_line1,
-        billing_address_2: order.shipping_line2 || '',
-        billing_city: order.shipping_city,
-        billing_pincode: order.shipping_pincode,
-        billing_state: order.shipping_state,
-        billing_country: 'India',
-        billing_email: order.customer_email || 'care@alnoorindia.in',
-        billing_phone: order.shipping_phone,
-        shipping_is_billing: true,
-        order_items: items.map((item) => ({
-          name: item.title,
-          sku: item.sku,
-          units: item.quantity,
-          selling_price: item.unit_price,
-          hsn: item.hsn_code,
-        })),
-        payment_method: order.payment_method === 'COD' ? 'COD' : 'Prepaid',
-        sub_total: order.total,
-        length: 32,
-        breadth: 24,
-        height: 6,
-        weight: 0.7,
-      }),
+      body: JSON.stringify(payload),
     });
 
     if (!createRes.ok) {

@@ -48,6 +48,7 @@ export const PUBLIC_SETTING_KEYS = [
 
 export const SENSITIVE_SETTING_KEYS = [
   'razorpay_key_secret',
+  'shiprocket_api_token',
   'shiprocket_password',
   'msg91_auth_key',
   'razorpay_webhook_secret',
