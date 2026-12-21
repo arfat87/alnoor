@@ -120,7 +120,7 @@ export function ProductForm({ mode, initialProduct, readOnly = false }: ProductF
     return [
       {
         clientId: nextImageDraftId(),
-        url: '/images/noor-khaddar.png',
+        url: '/images/noor-khaddar.webp',
         altText: 'ALNOOR Suit Front View',
         sortOrder: 0,
         isPrimary: true,
@@ -553,7 +553,7 @@ export function ProductForm({ mode, initialProduct, readOnly = false }: ProductF
                   ...prev,
                   {
                     clientId: nextImageDraftId(),
-                    url: '/images/noor-khaddar.png',
+                    url: '/images/noor-khaddar.webp',
                     altText: title || 'ALNOOR Detail View',
                     sortOrder: prev.length,
                     isPrimary: prev.length === 0,

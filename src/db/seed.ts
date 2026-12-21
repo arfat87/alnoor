@@ -98,7 +98,7 @@ const SEED_CONTENT_BLOCKS: Array<{ key: string; title: string; body: Record<stri
       primaryCtaLabel: 'Shop Winter Collection',
       primaryCtaHref: '/collections/winter',
       secondaryCtaLabel: 'Order on WhatsApp',
-      imageUrl: '/images/hero-winter.png',
+      imageUrl: '/images/hero-winter.webp',
       craftEyebrow: 'Kolkata Atelier',
       craftCopy: 'Fine resham & antique tilla embroidery on breathable Indian fabrics',
       offerTitle: 'Winter & Wedding Edit Live',
@@ -166,10 +166,10 @@ const SEED_CONTENT_BLOCKS: Array<{ key: string; title: string; body: Record<stri
       handle: '@alnoorindia',
       heading: 'Styled by our community',
       items: [
-        { imageUrl: '/images/noor-khaddar.png', caption: 'Noor Khaddar in Maroon', href: '/products/noor-khaddar-suit' },
-        { imageUrl: '/images/zoya-chiffon.png', caption: 'Zoya Chiffon Zari Formal', href: '/products/zoya-chiffon-formal' },
-        { imageUrl: '/images/meher-cotton.png', caption: 'Meher Swiss Lawn', href: '/products/meher-cotton-lawn' },
-        { imageUrl: '/images/aayat-shawl.png', caption: 'Aayat Jamawar Winter Shawl', href: '/products/aayat-jamawar-shawl' },
+        { imageUrl: '/images/noor-khaddar.webp', caption: 'Noor Khaddar in Maroon', href: '/products/noor-khaddar-suit' },
+        { imageUrl: '/images/zoya-chiffon.webp', caption: 'Zoya Chiffon Zari Formal', href: '/products/zoya-chiffon-formal' },
+        { imageUrl: '/images/meher-cotton.webp', caption: 'Meher Swiss Lawn', href: '/products/meher-cotton-lawn' },
+        { imageUrl: '/images/aayat-shawl.webp', caption: 'Aayat Jamawar Winter Shawl', href: '/products/aayat-jamawar-shawl' },
       ],
     },
   },
@@ -215,9 +215,9 @@ const SEED_PRODUCTS: SeedProductDef[] = [
     isBestSeller: true,
     isFeatured: true,
     images: [
-      { url: '/images/noor-khaddar.png', altText: 'Noor Maroon Khaddar Embroidered Pakistani Style Suit', isPrimary: true },
-      { url: '/images/hero-winter.png', altText: 'Noor Khaddar Winter Editorial Drape', isPrimary: false },
-      { url: '/images/aayat-shawl.png', altText: 'Noor Khaddar Coordinated Shawl Pairing', isPrimary: false },
+      { url: '/images/noor-khaddar.webp', altText: 'Noor Maroon Khaddar Embroidered Pakistani Style Suit', isPrimary: true },
+      { url: '/images/hero-winter.webp', altText: 'Noor Khaddar Winter Editorial Drape', isPrimary: false },
+      { url: '/images/aayat-shawl.webp', altText: 'Noor Khaddar Coordinated Shawl Pairing', isPrimary: false },
     ],
     variants: [
       { size: 'Unstitched', sku: 'ALN-KHD-001', price: 2499, mrp: 3299, stock: 24, lowStockThreshold: 3 },
@@ -243,8 +243,8 @@ const SEED_PRODUCTS: SeedProductDef[] = [
     isBestSeller: true,
     isFeatured: true,
     images: [
-      { url: '/images/ruhani-khaddar.png', altText: 'Ruhani Emerald Khaddar Pakistani Style Suit', isPrimary: true },
-      { url: '/images/hero-winter.png', altText: 'Ruhani Winter Collection Lookbook', isPrimary: false },
+      { url: '/images/ruhani-khaddar.webp', altText: 'Ruhani Emerald Khaddar Pakistani Style Suit', isPrimary: true },
+      { url: '/images/hero-winter.webp', altText: 'Ruhani Winter Collection Lookbook', isPrimary: false },
     ],
     variants: [
       { size: 'S', sku: 'ALN-KHD-002-S', price: 2899, mrp: 3699, stock: 8, lowStockThreshold: 3 },
@@ -274,8 +274,8 @@ const SEED_PRODUCTS: SeedProductDef[] = [
     isBestSeller: true,
     isFeatured: false,
     images: [
-      { url: '/images/hina-khaddar.png', altText: 'Hina Terracotta Khaddar Pakistani Style Suit', isPrimary: true },
-      { url: '/images/noor-khaddar.png', altText: 'Hina Winter Khaddar Texture View', isPrimary: false },
+      { url: '/images/hina-khaddar.webp', altText: 'Hina Terracotta Khaddar Pakistani Style Suit', isPrimary: true },
+      { url: '/images/noor-khaddar.webp', altText: 'Hina Winter Khaddar Texture View', isPrimary: false },
     ],
     variants: [
       { size: 'Unstitched', sku: 'ALN-KHD-003', price: 1999, mrp: 2599, stock: 18, lowStockThreshold: 3 },
@@ -301,9 +301,9 @@ const SEED_PRODUCTS: SeedProductDef[] = [
     isBestSeller: true,
     isFeatured: true,
     images: [
-      { url: '/images/zoya-chiffon.png', altText: 'Zoya Rosewood Chiffon Formal Suit', isPrimary: true },
-      { url: '/images/zari-dupatta.png', altText: 'Zoya Scalloped Organza Dupatta Detail', isPrimary: false },
-      { url: '/images/nargis-chiffon.png', altText: 'ALNOOR Festive Chiffon Collection', isPrimary: false },
+      { url: '/images/zoya-chiffon.webp', altText: 'Zoya Rosewood Chiffon Formal Suit', isPrimary: true },
+      { url: '/images/zari-dupatta.webp', altText: 'Zoya Scalloped Organza Dupatta Detail', isPrimary: false },
+      { url: '/images/nargis-chiffon.webp', altText: 'ALNOOR Festive Chiffon Collection', isPrimary: false },
     ],
     variants: [
       { size: 'S', sku: 'ALN-CHF-001-S', price: 3499, mrp: 4499, stock: 6, lowStockThreshold: 3 },
@@ -333,8 +333,8 @@ const SEED_PRODUCTS: SeedProductDef[] = [
     isBestSeller: false,
     isFeatured: true,
     images: [
-      { url: '/images/nargis-chiffon.png', altText: 'Nargis Ivory Gold Chiffon Festive Suit', isPrimary: true },
-      { url: '/images/zoya-chiffon.png', altText: 'Nargis Festive Chiffon Styling', isPrimary: false },
+      { url: '/images/nargis-chiffon.webp', altText: 'Nargis Ivory Gold Chiffon Festive Suit', isPrimary: true },
+      { url: '/images/zoya-chiffon.webp', altText: 'Nargis Festive Chiffon Styling', isPrimary: false },
     ],
     variants: [
       { size: 'S', sku: 'ALN-CHF-002-S', price: 3999, mrp: 4999, stock: 5, lowStockThreshold: 3 },
@@ -364,8 +364,8 @@ const SEED_PRODUCTS: SeedProductDef[] = [
     isBestSeller: true,
     isFeatured: true,
     images: [
-      { url: '/images/meher-cotton.png', altText: 'Meher Sage Cream Swiss Lawn Suit', isPrimary: true },
-      { url: '/images/fiza-cotton.png', altText: 'Meher Cotton Lawn Craftsmanship', isPrimary: false },
+      { url: '/images/meher-cotton.webp', altText: 'Meher Sage Cream Swiss Lawn Suit', isPrimary: true },
+      { url: '/images/fiza-cotton.webp', altText: 'Meher Cotton Lawn Craftsmanship', isPrimary: false },
     ],
     variants: [
       { size: 'Unstitched', sku: 'ALN-CTN-001', price: 1899, mrp: 2499, stock: 30, lowStockThreshold: 3 },
@@ -391,8 +391,8 @@ const SEED_PRODUCTS: SeedProductDef[] = [
     isBestSeller: true,
     isFeatured: false,
     images: [
-      { url: '/images/fiza-cotton.png', altText: 'Fiza Powder Blue Chikankari Cotton Suit', isPrimary: true },
-      { url: '/images/meher-cotton.png', altText: 'Fiza Cotton Summer Drape', isPrimary: false },
+      { url: '/images/fiza-cotton.webp', altText: 'Fiza Powder Blue Chikankari Cotton Suit', isPrimary: true },
+      { url: '/images/meher-cotton.webp', altText: 'Fiza Cotton Summer Drape', isPrimary: false },
     ],
     variants: [
       { size: 'S', sku: 'ALN-CTN-002-S', price: 2199, mrp: 2899, stock: 9, lowStockThreshold: 3 },
@@ -422,8 +422,8 @@ const SEED_PRODUCTS: SeedProductDef[] = [
     isBestSeller: false,
     isFeatured: false,
     images: [
-      { url: '/images/tara-cotton.png', altText: 'Tara Mustard Ochre Printed Lawn Suit', isPrimary: true },
-      { url: '/images/meher-cotton.png', altText: 'Tara Unstitched Lawn Fabric', isPrimary: false },
+      { url: '/images/tara-cotton.webp', altText: 'Tara Mustard Ochre Printed Lawn Suit', isPrimary: true },
+      { url: '/images/meher-cotton.webp', altText: 'Tara Unstitched Lawn Fabric', isPrimary: false },
     ],
     variants: [
       { size: 'Unstitched', sku: 'ALN-CTN-003', price: 1599, mrp: 2099, stock: 22, lowStockThreshold: 3 },
@@ -449,8 +449,8 @@ const SEED_PRODUCTS: SeedProductDef[] = [
     isBestSeller: true,
     isFeatured: true,
     images: [
-      { url: '/images/sana-kurti.png', altText: 'Sana Plum Mauve Embroidered Kurti Set', isPrimary: true },
-      { url: '/images/kiran-kurti.png', altText: 'Sana Kurti Set Silhouette', isPrimary: false },
+      { url: '/images/sana-kurti.webp', altText: 'Sana Plum Mauve Embroidered Kurti Set', isPrimary: true },
+      { url: '/images/kiran-kurti.webp', altText: 'Sana Kurti Set Silhouette', isPrimary: false },
     ],
     variants: [
       { size: 'S', sku: 'ALN-KRT-001-S', price: 1699, mrp: 2199, stock: 10, lowStockThreshold: 3 },
@@ -480,8 +480,8 @@ const SEED_PRODUCTS: SeedProductDef[] = [
     isBestSeller: false,
     isFeatured: false,
     images: [
-      { url: '/images/kiran-kurti.png', altText: 'Kiran Teal Slate Pintuck Kurti Set', isPrimary: true },
-      { url: '/images/sana-kurti.png', altText: 'Kiran Festive Kurti Collection', isPrimary: false },
+      { url: '/images/kiran-kurti.webp', altText: 'Kiran Teal Slate Pintuck Kurti Set', isPrimary: true },
+      { url: '/images/sana-kurti.webp', altText: 'Kiran Festive Kurti Collection', isPrimary: false },
     ],
     variants: [
       { size: 'S', sku: 'ALN-KRT-002-S', price: 1899, mrp: 2499, stock: 7, lowStockThreshold: 3 },
@@ -511,8 +511,8 @@ const SEED_PRODUCTS: SeedProductDef[] = [
     isBestSeller: true,
     isFeatured: true,
     images: [
-      { url: '/images/aayat-shawl.png', altText: 'Aayat Wine Gold Jamawar Winter Shawl', isPrimary: true },
-      { url: '/images/hero-winter.png', altText: 'Aayat Jamawar Winter Drape', isPrimary: false },
+      { url: '/images/aayat-shawl.webp', altText: 'Aayat Wine Gold Jamawar Winter Shawl', isPrimary: true },
+      { url: '/images/hero-winter.webp', altText: 'Aayat Jamawar Winter Drape', isPrimary: false },
     ],
     variants: [
       { size: 'Free Size', sku: 'ALN-SHW-001-FS', price: 1499, mrp: 1999, stock: 16, lowStockThreshold: 3 },
@@ -538,8 +538,8 @@ const SEED_PRODUCTS: SeedProductDef[] = [
     isBestSeller: false,
     isFeatured: false,
     images: [
-      { url: '/images/zari-dupatta.png', altText: 'Zari Champagne Peach Organza Dupatta', isPrimary: true },
-      { url: '/images/aayat-shawl.png', altText: 'ALNOOR Dupattas & Shawls', isPrimary: false },
+      { url: '/images/zari-dupatta.webp', altText: 'Zari Champagne Peach Organza Dupatta', isPrimary: true },
+      { url: '/images/aayat-shawl.webp', altText: 'ALNOOR Dupattas & Shawls', isPrimary: false },
     ],
     variants: [
       { size: 'Free Size', sku: 'ALN-SHW-002-FS', price: 949, mrp: 1299, stock: 3, lowStockThreshold: 3 },
@@ -565,8 +565,8 @@ const SEED_PRODUCTS: SeedProductDef[] = [
     isBestSeller: false,
     isFeatured: false,
     images: [
-      { url: '/images/aarav-men.png', altText: 'Aarav Charcoal Cotton-Silk Kurta Pyjama', isPrimary: true },
-      { url: '/images/zayn-kids.png', altText: 'ALNOOR Men & Kids Coordinated Kurtas', isPrimary: false },
+      { url: '/images/aarav-men.webp', altText: 'Aarav Charcoal Cotton-Silk Kurta Pyjama', isPrimary: true },
+      { url: '/images/zayn-kids.webp', altText: 'ALNOOR Men & Kids Coordinated Kurtas', isPrimary: false },
     ],
     variants: [
       { size: 'M', sku: 'ALN-MEN-001-M', price: 1999, mrp: 2599, stock: 9, lowStockThreshold: 3 },
@@ -595,8 +595,8 @@ const SEED_PRODUCTS: SeedProductDef[] = [
     isBestSeller: false,
     isFeatured: false,
     images: [
-      { url: '/images/zayn-kids.png', altText: 'Zayn Sage Gold Boys Festive Kurta Pyjama Set', isPrimary: true },
-      { url: '/images/aarav-men.png', altText: 'ALNOOR Father & Son Kurta Styling', isPrimary: false },
+      { url: '/images/zayn-kids.webp', altText: 'Zayn Sage Gold Boys Festive Kurta Pyjama Set', isPrimary: true },
+      { url: '/images/aarav-men.webp', altText: 'ALNOOR Father & Son Kurta Styling', isPrimary: false },
     ],
     variants: [
       { size: '4-5Y', sku: 'ALN-KID-001-45', price: 999, mrp: 1399, stock: 10, lowStockThreshold: 3 },
@@ -620,7 +620,7 @@ const SEED_COLLECTIONS: Array<{
     slug: 'new-arrivals',
     name: 'New Arrivals',
     description: 'Fresh winter khaddar, festive chiffons and Swiss lawn drops crafted in India.',
-    bannerUrl: '/images/hero-winter.png',
+    bannerUrl: '/images/hero-winter.webp',
     swatchHex: '#EFE0CE',
     type: 'rule',
     ruleJson: JSON.stringify({ is_new_arrival: true }),
@@ -630,7 +630,7 @@ const SEED_COLLECTIONS: Array<{
     slug: 'winter',
     name: 'Winter Edit',
     description: 'Brushed khaddar 3-piece suits and woven jamawar shawls for crisp winter days.',
-    bannerUrl: '/images/hero-winter.png',
+    bannerUrl: '/images/hero-winter.webp',
     swatchHex: '#EFE0CE',
     type: 'rule',
     ruleJson: JSON.stringify({ categories: ['Winter Khaddar', 'Shawls & Dupattas'] }),
@@ -640,7 +640,7 @@ const SEED_COLLECTIONS: Array<{
     slug: 'winter-khaddar',
     name: 'Winter Khaddar',
     description: 'Warm, structured khaddar suits with antique zari and velvet accents.',
-    bannerUrl: '/images/noor-khaddar.png',
+    bannerUrl: '/images/noor-khaddar.webp',
     swatchHex: '#EFE0CE',
     type: 'rule',
     ruleJson: JSON.stringify({ category: 'Winter Khaddar' }),
@@ -650,7 +650,7 @@ const SEED_COLLECTIONS: Array<{
     slug: 'chiffon-formals',
     name: 'Chiffon & Formals',
     description: 'Occasion-ready chiffon and organza ensembles with tilla, gota and mirror work.',
-    bannerUrl: '/images/zoya-chiffon.png',
+    bannerUrl: '/images/zoya-chiffon.webp',
     swatchHex: '#E8D3D6',
     type: 'rule',
     ruleJson: JSON.stringify({ category: 'Chiffon & Formals' }),
@@ -660,7 +660,7 @@ const SEED_COLLECTIONS: Array<{
     slug: 'cotton-lawn',
     name: 'Cotton & Lawn',
     description: 'Breathable Swiss lawn and artisan chikankari cotton suits for Indian summers.',
-    bannerUrl: '/images/meher-cotton.png',
+    bannerUrl: '/images/meher-cotton.webp',
     swatchHex: '#E4E0CC',
     type: 'rule',
     ruleJson: JSON.stringify({ category: 'Cotton & Lawn' }),
@@ -670,7 +670,7 @@ const SEED_COLLECTIONS: Array<{
     slug: 'kurti-sets',
     name: 'Kurti Sets',
     description: 'Ready-to-wear stitched straight kurtis and tailored trouser sets.',
-    bannerUrl: '/images/sana-kurti.png',
+    bannerUrl: '/images/sana-kurti.webp',
     swatchHex: '#DCD6E0',
     type: 'rule',
     ruleJson: JSON.stringify({ category: 'Kurti Sets' }),
@@ -680,7 +680,7 @@ const SEED_COLLECTIONS: Array<{
     slug: 'shawls-dupattas',
     name: 'Shawls & Dupattas',
     description: 'Heirloom jamawar winter shawls and kiran-edged organza dupattas.',
-    bannerUrl: '/images/aayat-shawl.png',
+    bannerUrl: '/images/aayat-shawl.webp',
     swatchHex: '#F1DDC9',
     type: 'rule',
     ruleJson: JSON.stringify({ category: 'Shawls & Dupattas' }),
@@ -690,7 +690,7 @@ const SEED_COLLECTIONS: Array<{
     slug: 'men',
     name: 'Men',
     description: 'Tailored cotton-silk kurta pyjamas with understated pintuck plackets.',
-    bannerUrl: '/images/aarav-men.png',
+    bannerUrl: '/images/aarav-men.webp',
     swatchHex: '#D9E2DD',
     type: 'rule',
     ruleJson: JSON.stringify({ category: 'Men' }),
@@ -700,7 +700,7 @@ const SEED_COLLECTIONS: Array<{
     slug: 'kids',
     name: 'Kids',
     description: 'Soft festive kurta pyjama sets crafted for young celebrations.',
-    bannerUrl: '/images/zayn-kids.png',
+    bannerUrl: '/images/zayn-kids.webp',
     swatchHex: '#D9E2DD',
     type: 'rule',
     ruleJson: JSON.stringify({ category: 'Kids' }),
@@ -710,7 +710,7 @@ const SEED_COLLECTIONS: Array<{
     slug: 'unstitched',
     name: 'Unstitched',
     description: 'Full-length 3-piece unstitched fabric sets ready for your custom fit.',
-    bannerUrl: '/images/meher-cotton.png',
+    bannerUrl: '/images/meher-cotton.webp',
     swatchHex: '#E4E0CC',
     type: 'rule',
     ruleJson: JSON.stringify({ stitch_type: 'Unstitched' }),
@@ -720,7 +720,7 @@ const SEED_COLLECTIONS: Array<{
     slug: 'sale',
     name: 'Seasonal Sale',
     description: 'Curated Pakistani-style suits and shawls at special launch savings.',
-    bannerUrl: '/images/hina-khaddar.png',
+    bannerUrl: '/images/hina-khaddar.webp',
     swatchHex: '#EFE0CE',
     type: 'rule',
     ruleJson: JSON.stringify({ on_sale: true }),
@@ -815,7 +815,7 @@ const SEED_BLOG_POSTS = [
     title: 'How to Style Winter Khaddar Suits for Daytime Elegance & Evening Dawats',
     excerpt:
       'From breathable layering with jamawar shawls to tailoring unstitched 3-piece khaddar suits for sharp winter drapes.',
-    coverUrl: '/images/noor-khaddar.png',
+    coverUrl: '/images/noor-khaddar.webp',
     tag: 'Winter Lookbook',
     contentMd: `## Why Khaddar Remains a Winter Essential
 
@@ -835,7 +835,7 @@ Always dry clean embroidered khaddar on the first wash, and store folded in brea
     title: 'Chiffon & Organza Care: Keeping Zari, Tilla & Scalloped Borders Luminous',
     excerpt:
       'Practical care notes for wedding chiffons, lined formal kurtas and delicate scalloped organza dupattas.',
-    coverUrl: '/images/zoya-chiffon.png',
+    coverUrl: '/images/zoya-chiffon.webp',
     tag: 'Fabric & Care',
     contentMd: `## Caring for Festive Chiffon & Organza
 
@@ -855,7 +855,7 @@ Use fine pearl-head pins along the lace edging rather than piercing through deli
     title: 'The Complete Unstitched Tailoring Guide: Yardage, Necklines & Fit',
     excerpt:
       'Everything to share with your local masterji so your unstitched Pakistani-style suit fits comfortably on the first trial.',
-    coverUrl: '/images/meher-cotton.png',
+    coverUrl: '/images/meher-cotton.webp',
     tag: 'Tailoring Guide',
     contentMd: `## Tailoring Unstitched 3-Piece Suits with Confidence
 

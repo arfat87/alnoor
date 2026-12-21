@@ -265,7 +265,7 @@ export default function CartClient() {
                       }}
                     >
                       <img
-                        src={item.image_url || '/images/hero-winter.png'}
+                        src={item.image_url || '/images/hero-winter.webp'}
                         alt={item.title}
                         className="cart-item-thumb"
                       />

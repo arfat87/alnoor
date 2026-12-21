@@ -81,7 +81,7 @@ export default async function BlogIndexPage(props: {
             <article key={post.id} className="lookbook-card">
               <Link href={`/blog/${post.slug}`} className="lookbook-media" style={{ display: 'block' }}>
                 <img
-                  src={post.cover_url || '/images/hero-winter.png'}
+                  src={post.cover_url || '/images/hero-winter.webp'}
                   alt={post.title}
                 />
               </Link>

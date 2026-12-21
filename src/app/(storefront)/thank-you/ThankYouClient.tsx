@@ -160,7 +160,7 @@ export default function ThankYouClient({
                     >
                       <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
                         <img
-                          src={item.image_url || '/images/hero-winter.png'}
+                          src={item.image_url || '/images/hero-winter.webp'}
                           alt={item.title}
                           style={{ width: '52px', height: '68px', objectFit: 'cover', border: '1px solid var(--color-border-cream)' }}
                         />

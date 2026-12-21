@@ -48,7 +48,7 @@ export const DEFAULT_SHOP_THE_LOOK: ShopTheLookConfig = {
   heading: 'The Royal Winter Mehfil Edit',
   description:
     'Tap any numbered pin on the lookbook to inspect each piece, or add the complete ensemble to your bag in one click.',
-  mainImageUrl: '/images/noor-khaddar.png',
+  mainImageUrl: '/images/noor-khaddar.webp',
   bundleEyebrow: 'Complete Ensemble Offer',
   bundleTitle: 'Pair the curated pieces & save ₹200 with WINTER200',
   bundleSubtitle:

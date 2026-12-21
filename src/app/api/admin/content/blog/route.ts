@@ -45,7 +45,7 @@ export async function POST(request: Request) {
     if (!contentMd) {
       throw new ApiError('contentMd is required', 400, 'VALIDATION_ERROR');
     }
-    const coverUrl = data.coverUrl ?? data.cover_url ?? '/images/hero-winter.png';
+    const coverUrl = data.coverUrl ?? data.cover_url ?? '/images/hero-winter.webp';
     const isPublished =
       data.isPublished !== undefined
         ? data.isPublished

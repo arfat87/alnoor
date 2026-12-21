@@ -33,7 +33,7 @@ export default function AdminContentPage() {
   // Friendly shortcut fields for announcement_bar & hero
   const [annText, setAnnText] = useState('');
   const [annHref, setAnnHref] = useState('');
-  const [heroImageUrl, setHeroImageUrl] = useState('/images/hero-winter.png');
+  const [heroImageUrl, setHeroImageUrl] = useState('/images/hero-winter.webp');
   const [heroHeadline, setHeroHeadline] = useState('');
   const [heroSubcopy, setHeroSubcopy] = useState('');
   const [heroOfferTitle, setHeroOfferTitle] = useState('');
@@ -47,7 +47,7 @@ export default function AdminContentPage() {
   const [blogTitle, setBlogTitle] = useState('');
   const [blogSlug, setBlogSlug] = useState('');
   const [blogTag, setBlogTag] = useState('Lookbook');
-  const [blogCover, setBlogCover] = useState('/images/hero-winter.png');
+  const [blogCover, setBlogCover] = useState('/images/hero-winter.webp');
   const [blogExcerpt, setBlogExcerpt] = useState('');
   const [blogContentMd, setBlogContentMd] = useState('');
   const [blogPublished, setBlogPublished] = useState(true);
@@ -68,7 +68,7 @@ export default function AdminContentPage() {
       setAnnHref(String(block.body.href ?? '/collections/all'));
     }
     if (block.key === 'hero') {
-      setHeroImageUrl(String(block.body.imageUrl ?? '/images/hero-winter.png'));
+      setHeroImageUrl(String(block.body.imageUrl ?? '/images/hero-winter.webp'));
       setHeroHeadline(String(block.body.headline ?? ''));
       setHeroSubcopy(String(block.body.subcopy ?? ''));
       setHeroOfferTitle(String(block.body.offerTitle ?? ''));
@@ -132,7 +132,7 @@ export default function AdminContentPage() {
       } else if (selectedKey === 'hero') {
         bodyObj = {
           ...bodyObj,
-          imageUrl: heroImageUrl.trim() || '/images/hero-winter.png',
+          imageUrl: heroImageUrl.trim() || '/images/hero-winter.webp',
           headline: heroHeadline,
           subcopy: heroSubcopy,
           offerTitle: heroOfferTitle,
@@ -174,7 +174,7 @@ export default function AdminContentPage() {
     setBlogTitle('');
     setBlogSlug('');
     setBlogTag('Lookbook');
-    setBlogCover('/images/hero-winter.png');
+    setBlogCover('/images/hero-winter.webp');
     setBlogExcerpt('');
     setBlogContentMd('');
     setBlogPublished(true);

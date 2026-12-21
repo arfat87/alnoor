@@ -1,3 +1,4 @@
+import { cache } from 'react';
 import { getDb, getPublicStoreSettings, type AlnoorDb } from '@/db';
 import { getCurrentCustomer, getWishlistToken } from '@/lib/auth';
 import {
@@ -123,10 +124,20 @@ export function matchesCollectionRule(
   return true;
 }
 
-export async function getCurrentWishlistProductIds(): Promise<number[]> {
+export const getCachedPublicStoreSettings = cache(async () => {
+  return getPublicStoreSettings(getDb());
+});
+
+export const getCachedCurrentCustomer = cache(async () => {
+  return getCurrentCustomer();
+});
+
+export const getCurrentWishlistProductIds = cache(async (): Promise<number[]> => {
   const db = getDb();
-  const visitorToken = await getWishlistToken();
-  const customer = await getCurrentCustomer();
+  const [visitorToken, customer] = await Promise.all([
+    getWishlistToken(),
+    getCachedCurrentCustomer(),
+  ]);
 
   if (!visitorToken && !customer) return [];
 
@@ -161,12 +172,12 @@ export async function getCurrentWishlistProductIds(): Promise<number[]> {
     customer!.id
   );
   return rows.map((r) => r.product_id);
-}
+});
 
 export async function getHomepageData() {
   const db = getDb();
   const [settings, blockRows, allLiveRows, featuredReviews, blogPosts] = await Promise.all([
-    getPublicStoreSettings(db),
+    getCachedPublicStoreSettings(),
     db.all<{ key: string; title: string; body_json: string }>(
       'SELECT key, title, body_json FROM content_blocks'
     ),
@@ -287,7 +298,7 @@ export async function getCollectionWithProducts(slug: string): Promise<{
   products: ProductWithDetails[];
 } | null> {
   const db = getDb();
-  const settings = await getPublicStoreSettings(db);
+  const settings = await getCachedPublicStoreSettings();
   const hideOutOfStock = settings.hide_out_of_stock === 'true';
 
   let collection: CollectionRow | undefined;
@@ -300,7 +311,7 @@ export async function getCollectionWithProducts(slug: string): Promise<{
       name: 'All Collections',
       description:
         'Complete ALNOOR catalogue — Pakistani-style khaddar, chiffon, cotton lawn, kurti sets, shawls, men and kids wear made in India.',
-      banner_url: '/images/hero-winter.png',
+      banner_url: '/images/hero-winter.webp',
       swatch_hex: '#EFE0CE',
       type: 'rule',
       rule_json: '{}',

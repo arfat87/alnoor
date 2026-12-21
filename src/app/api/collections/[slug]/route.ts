@@ -136,7 +136,7 @@ export async function GET(
         name: 'All Collections',
         description:
           'Complete ALNOOR catalogue — Pakistani-style khaddar, chiffon, cotton lawn, kurti sets, shawls, men and kids wear made in India.',
-        banner_url: '/images/hero-winter.png',
+        banner_url: '/images/hero-winter.webp',
         swatch_hex: '#EFE0CE',
         type: 'rule',
         rule_json: '{}',

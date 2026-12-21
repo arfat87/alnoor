@@ -117,21 +117,21 @@ export const CATEGORY_SWATCHES: Record<ProductCategory, string> = {
 };
 
 export const AVAILABLE_LOCAL_IMAGES: readonly string[] = [
-  '/images/hero-winter.png',
-  '/images/noor-khaddar.png',
-  '/images/ruhani-khaddar.png',
-  '/images/hina-khaddar.png',
-  '/images/zoya-chiffon.png',
-  '/images/nargis-chiffon.png',
-  '/images/meher-cotton.png',
-  '/images/fiza-cotton.png',
-  '/images/tara-cotton.png',
-  '/images/sana-kurti.png',
-  '/images/kiran-kurti.png',
-  '/images/aayat-shawl.png',
-  '/images/zari-dupatta.png',
-  '/images/aarav-men.png',
-  '/images/zayn-kids.png',
+  '/images/hero-winter.webp',
+  '/images/noor-khaddar.webp',
+  '/images/ruhani-khaddar.webp',
+  '/images/hina-khaddar.webp',
+  '/images/zoya-chiffon.webp',
+  '/images/nargis-chiffon.webp',
+  '/images/meher-cotton.webp',
+  '/images/fiza-cotton.webp',
+  '/images/tara-cotton.webp',
+  '/images/sana-kurti.webp',
+  '/images/kiran-kurti.webp',
+  '/images/aayat-shawl.webp',
+  '/images/zari-dupatta.webp',
+  '/images/aarav-men.webp',
+  '/images/zayn-kids.webp',
 ];
 
 export const ORDER_STATUS_FILTER_TABS: readonly { label: string; value: string }[] = [

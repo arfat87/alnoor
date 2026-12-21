@@ -126,7 +126,7 @@ export default async function BlogArticlePage(props: {
         }}
       >
         <img
-          src={post.cover_url || '/images/hero-winter.png'}
+          src={post.cover_url || '/images/hero-winter.webp'}
           alt={post.title}
           style={{ width: '100%', height: '100%', objectFit: 'cover' }}
         />

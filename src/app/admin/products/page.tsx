@@ -291,7 +291,7 @@ export default function AdminProductsPage() {
               </tr>
             ) : (
               products.map((prod) => {
-                const thumb = prod.images[0]?.url || '/images/noor-khaddar.png';
+                const thumb = prod.images[0]?.url || '/images/noor-khaddar.webp';
                 return (
                   <tr key={prod.id}>
                     <td>

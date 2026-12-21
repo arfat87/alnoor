@@ -16,47 +16,51 @@ const CATEGORY_TILES = [
     title: 'Winter Khaddar',
     href: '/collections/winter-khaddar',
     bg: 'var(--swatch-khaddar)',
-    imageUrl: '/images/noor-khaddar.png',
+    imageUrl: '/images/noor-khaddar.webp',
     tag: 'Warm 3-Pc',
   },
   {
     title: 'Chiffon & Formals',
     href: '/collections/chiffon-formals',
     bg: 'var(--swatch-chiffon)',
-    imageUrl: '/images/zoya-chiffon.png',
+    imageUrl: '/images/zoya-chiffon.webp',
     tag: 'Zari Edit',
   },
   {
     title: 'Cotton & Lawn',
     href: '/collections/cotton-lawn',
     bg: 'var(--swatch-cotton)',
-    imageUrl: '/images/meher-cotton.png',
+    imageUrl: '/images/meher-cotton.webp',
     tag: 'Breathable',
   },
   {
     title: 'Kurti Sets',
     href: '/collections/kurti-sets',
     bg: 'var(--swatch-kurti)',
-    imageUrl: '/images/kiran-kurti.png',
+    imageUrl: '/images/kiran-kurti.webp',
     tag: 'Ready Wear',
   },
   {
     title: 'Shawls & Dupattas',
     href: '/collections/shawls-dupattas',
     bg: 'var(--swatch-shawl)',
-    imageUrl: '/images/aayat-shawl.png',
+    imageUrl: '/images/aayat-shawl.webp',
     tag: 'Jamawar & Organza',
   },
   {
     title: 'Men & Kids',
     href: '/collections/men',
     bg: 'var(--swatch-men-kids)',
-    imageUrl: '/images/aarav-men.png',
+    imageUrl: '/images/aarav-men.webp',
     tag: 'Festive Wear',
   },
 ];
 
 export default async function HomePage() {
+  const [homepageData, wishlistIdList] = await Promise.all([
+    getHomepageData(),
+    getCurrentWishlistProductIds(),
+  ]);
   const {
     settings,
     blocks,
@@ -67,8 +71,7 @@ export default async function HomePage() {
     bestSellers,
     featuredReviews,
     blogPosts,
-  } = await getHomepageData();
-  const wishlistIdList = await getCurrentWishlistProductIds();
+  } = homepageData;
   const wishlistIds = new Set(wishlistIdList);
 
   const whatsappNumber = settings.whatsapp_number || '919876543210';
@@ -126,22 +129,22 @@ export default async function HomePage() {
       ? lookbook.items
       : [
           {
-            imageUrl: '/images/noor-khaddar.png',
+            imageUrl: '/images/noor-khaddar.webp',
             caption: 'Noor Khaddar in Maroon',
             href: '/products/noor-khaddar-suit',
           },
           {
-            imageUrl: '/images/zoya-chiffon.png',
+            imageUrl: '/images/zoya-chiffon.webp',
             caption: 'Zoya Chiffon Zari Formal',
             href: '/products/zoya-chiffon-formal',
           },
           {
-            imageUrl: '/images/meher-cotton.png',
+            imageUrl: '/images/meher-cotton.webp',
             caption: 'Meher Swiss Lawn',
             href: '/products/meher-cotton-lawn',
           },
           {
-            imageUrl: '/images/aayat-shawl.png',
+            imageUrl: '/images/aayat-shawl.webp',
             caption: 'Aayat Jamawar Winter Shawl',
             href: '/products/aayat-jamawar-shawl',
           },
@@ -205,9 +208,11 @@ export default async function HomePage() {
                 <div className="hero-arch-outline" aria-hidden="true" />
                 <div className="hero-arch">
                   <img
-                    src={hero.imageUrl || '/images/hero-winter.png'}
+                    src={hero.imageUrl || '/images/hero-winter.webp'}
                     alt="ALNOOR Winter & Wedding Pakistani-style suit made in India"
                     loading="eager"
+                    fetchPriority="high"
+                    decoding="async"
                   />
                   <Link
                     href={hero.featuredHref || '/products/noor-khaddar-suit'}

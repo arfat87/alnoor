@@ -63,27 +63,28 @@ export async function GET(request: Request) {
 
     const whereClause = conditions.length > 0 ? `WHERE ${conditions.join(' AND ')}` : '';
 
-    const countRow = await db.get<{ total: number }>(
-      `SELECT COUNT(*) as total FROM orders o ${whereClause}`,
-      ...params
-    );
-
-    const rows = await db.all<OrderListRow>(
-      `SELECT
-         o.*,
-         (SELECT s.awb_number FROM shipments s WHERE s.order_id = o.id ORDER BY s.id DESC LIMIT 1) as awb_number,
-         (SELECT s.courier FROM shipments s WHERE s.order_id = o.id ORDER BY s.id DESC LIMIT 1) as courier,
-         (SELECT s.status FROM shipments s WHERE s.order_id = o.id ORDER BY s.id DESC LIMIT 1) as shipment_status,
-         (SELECT s.tracking_url FROM shipments s WHERE s.order_id = o.id ORDER BY s.id DESC LIMIT 1) as tracking_url,
-         (SELECT COALESCE(SUM(oi.quantity), 0) FROM order_items oi WHERE oi.order_id = o.id) as item_count
-       FROM orders o
-       ${whereClause}
-       ORDER BY o.created_at DESC, o.id DESC
-       LIMIT ? OFFSET ?`,
-      ...params,
-      limit,
-      offset
-    );
+    const [countRow, rows] = await Promise.all([
+      db.get<{ total: number }>(
+        `SELECT COUNT(*) as total FROM orders o ${whereClause}`,
+        ...params
+      ),
+      db.all<OrderListRow>(
+        `SELECT
+           o.*,
+           (SELECT s.awb_number FROM shipments s WHERE s.order_id = o.id ORDER BY s.id DESC LIMIT 1) as awb_number,
+           (SELECT s.courier FROM shipments s WHERE s.order_id = o.id ORDER BY s.id DESC LIMIT 1) as courier,
+           (SELECT s.status FROM shipments s WHERE s.order_id = o.id ORDER BY s.id DESC LIMIT 1) as shipment_status,
+           (SELECT s.tracking_url FROM shipments s WHERE s.order_id = o.id ORDER BY s.id DESC LIMIT 1) as tracking_url,
+           (SELECT COALESCE(SUM(oi.quantity), 0) FROM order_items oi WHERE oi.order_id = o.id) as item_count
+         FROM orders o
+         ${whereClause}
+         ORDER BY o.created_at DESC, o.id DESC
+         LIMIT ? OFFSET ?`,
+        ...params,
+        limit,
+        offset
+      ),
+    ]);
 
     const orders = rows.map((o) => ({
       ...o,

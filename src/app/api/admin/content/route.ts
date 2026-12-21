@@ -27,9 +27,37 @@ export async function GET() {
     await requireStaff('content:write');
     const db = getDb();
 
-    const rawBlocks = await db.all<ContentBlockRow>(
-      'SELECT * FROM content_blocks ORDER BY key ASC'
-    );
+    const [rawBlocks, blogPosts, catalogProducts] = await Promise.all([
+      db.all<ContentBlockRow>('SELECT * FROM content_blocks ORDER BY key ASC'),
+      db.all<BlogPostRow>('SELECT * FROM blog_posts ORDER BY published_at DESC, id DESC'),
+      db.all<{
+        id: number;
+        slug: string;
+        title: string;
+        subtitle: string;
+        category: string;
+        minPrice: number;
+        imageUrl: string;
+      }>(
+        `SELECT
+          p.id,
+          p.slug,
+          p.title,
+          p.subtitle,
+          p.category,
+          COALESCE(
+            (SELECT MIN(v.price) FROM variants v WHERE v.product_id = p.id AND v.is_active = 1),
+            0
+          ) AS "minPrice",
+          COALESCE(
+            (SELECT pi.url FROM product_images pi WHERE pi.product_id = p.id ORDER BY pi.is_primary DESC, pi.sort_order ASC, pi.id ASC LIMIT 1),
+            ''
+          ) AS "imageUrl"
+         FROM products p
+         WHERE p.status = 'live'
+         ORDER BY p.is_featured DESC, p.id ASC`
+      ),
+    ]);
 
     const blocks = rawBlocks.map((b) => {
       const parsedBody = safeJsonParse<Record<string, unknown>>(b.body_json, {});
@@ -55,38 +83,6 @@ export async function GET() {
       });
       blocks.sort((a, b) => a.key.localeCompare(b.key));
     }
-
-    const blogPosts = await db.all<BlogPostRow>(
-      'SELECT * FROM blog_posts ORDER BY published_at DESC, id DESC'
-    );
-
-    const catalogProducts = await db.all<{
-      id: number;
-      slug: string;
-      title: string;
-      subtitle: string;
-      category: string;
-      minPrice: number;
-      imageUrl: string;
-    }>(
-      `SELECT
-        p.id,
-        p.slug,
-        p.title,
-        p.subtitle,
-        p.category,
-        COALESCE(
-          (SELECT MIN(v.price) FROM variants v WHERE v.product_id = p.id AND v.is_active = 1),
-          0
-        ) AS "minPrice",
-        COALESCE(
-          (SELECT pi.url FROM product_images pi WHERE pi.product_id = p.id ORDER BY pi.is_primary DESC, pi.sort_order ASC, pi.id ASC LIMIT 1),
-          ''
-        ) AS "imageUrl"
-       FROM products p
-       WHERE p.status = 'live'
-       ORDER BY p.is_featured DESC, p.id ASC`
-    );
 
     return NextResponse.json({ blocks, blogPosts, catalogProducts });
   } catch (err) {

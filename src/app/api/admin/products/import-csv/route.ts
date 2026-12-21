@@ -60,7 +60,7 @@ const TEMPLATE_ROWS = [
     2699,
     3499,
     12,
-    '/images/ruhani-khaddar.png',
+    '/images/ruhani-khaddar.webp',
   ],
   [
     'zari-emerald-khaddar-suit',
@@ -83,7 +83,7 @@ const TEMPLATE_ROWS = [
     2699,
     3499,
     10,
-    '/images/ruhani-khaddar.png',
+    '/images/ruhani-khaddar.webp',
   ],
 ];
 
@@ -230,7 +230,7 @@ export async function POST(request: Request) {
         const swatchHex = /^#[0-9A-Fa-f]{6}$/.test(row.swatch_hex || '')
           ? row.swatch_hex
           : '#EFE0CE';
-        const imageUrl = row.image_url || '/images/noor-khaddar.png';
+        const imageUrl = row.image_url || '/images/noor-khaddar.webp';
 
         const existingGroup = grouped.get(slug);
         if (existingGroup) {

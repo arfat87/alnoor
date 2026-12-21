@@ -78,7 +78,7 @@ export function ProductDetailClient({
   const images =
     product.images.length > 0
       ? product.images
-      : [{ id: 0, product_id: product.id, url: '/images/noor-khaddar.png', alt_text: product.title, sort_order: 0, is_primary: 1 }];
+      : [{ id: 0, product_id: product.id, url: '/images/noor-khaddar.webp', alt_text: product.title, sort_order: 0, is_primary: 1 }];
 
   const defaultVariant =
     product.variants.find((v) => v.stock > 0) ?? product.variants[0];

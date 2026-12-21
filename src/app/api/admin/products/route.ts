@@ -9,10 +9,12 @@ export const dynamic = 'force-dynamic';
 
 async function attachProductDetails(products: ProductRow[]) {
   const db = getDb();
-  const images = await db.all<ProductImageRow>(
-    'SELECT * FROM product_images ORDER BY is_primary DESC, sort_order ASC, id ASC'
-  );
-  const variants = await db.all<VariantRow>('SELECT * FROM variants ORDER BY id ASC');
+  const [images, variants] = await Promise.all([
+    db.all<ProductImageRow>(
+      'SELECT * FROM product_images ORDER BY is_primary DESC, sort_order ASC, id ASC'
+    ),
+    db.all<VariantRow>('SELECT * FROM variants ORDER BY id ASC'),
+  ]);
 
   const imgMap = new Map<number, ProductImageRow[]>();
   for (const img of images) {

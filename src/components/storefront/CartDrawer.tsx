@@ -171,7 +171,7 @@ export function CartDrawer({
                 >
                   <Link href={`/products/${item.slug}`} onClick={onClose}>
                     <img
-                      src={item.image_url || '/images/noor-khaddar.png'}
+                      src={item.image_url || '/images/noor-khaddar.webp'}
                       alt={item.title}
                       style={{
                         width: 76,

@@ -25,7 +25,7 @@ function resolveSiteUrl(request: Request): string {
 }
 
 function buildAbsoluteUrl(siteUrl: string, assetPath: string): string {
-  if (!assetPath) return `${siteUrl}/images/hero-winter.png`;
+  if (!assetPath) return `${siteUrl}/images/hero-winter.webp`;
   if (/^https?:\/\//i.test(assetPath)) return assetPath;
   const normalized = assetPath.startsWith('/') ? assetPath : `/${assetPath}`;
   return `${siteUrl}${normalized}`;
@@ -80,7 +80,7 @@ export async function GET(request: Request): Promise<NextResponse> {
 
     const imageLink = buildAbsoluteUrl(
       siteUrl,
-      primaryImageByProduct.get(product.id) || '/images/hero-winter.png'
+      primaryImageByProduct.get(product.id) || '/images/hero-winter.webp'
     );
     const productLink = `${siteUrl}/products/${encodeURIComponent(product.slug)}`;
     const googleCategory =

@@ -26,7 +26,7 @@ export default function AdminCollectionsPage() {
   const [name, setName] = useState('');
   const [slug, setSlug] = useState('');
   const [description, setDescription] = useState('');
-  const [bannerUrl, setBannerUrl] = useState('/images/hero-winter.png');
+  const [bannerUrl, setBannerUrl] = useState('/images/hero-winter.webp');
   const [swatchHex, setSwatchHex] = useState('#EFE0CE');
   const [type, setType] = useState<CollectionType>('rule');
   const [ruleJson, setRuleJson] = useState('{"category":"Winter Khaddar"}');
@@ -73,7 +73,7 @@ export default function AdminCollectionsPage() {
     setName('');
     setSlug('');
     setDescription('');
-    setBannerUrl('/images/hero-winter.png');
+    setBannerUrl('/images/hero-winter.webp');
     setSwatchHex('#EFE0CE');
     setType('rule');
     setRuleJson('{"category":"Winter Khaddar"}');
@@ -87,7 +87,7 @@ export default function AdminCollectionsPage() {
     setName(col.name);
     setSlug(col.slug);
     setDescription(col.description);
-    setBannerUrl(col.banner_url || '/images/hero-winter.png');
+    setBannerUrl(col.banner_url || '/images/hero-winter.webp');
     setSwatchHex(col.swatch_hex || '#EFE0CE');
     setType(col.type);
     setRuleJson(col.rule_json || '{}');

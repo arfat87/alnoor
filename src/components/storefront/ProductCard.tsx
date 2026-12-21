@@ -24,7 +24,7 @@ export function ProductCard({ product, isWishlisted = false }: ProductCardProps)
 
   const primaryImage =
     product.images.find((img) => img.is_primary === 1) ?? product.images[0];
-  const imageUrl = primaryImage?.url || '/images/noor-khaddar.png';
+  const imageUrl = primaryImage?.url || '/images/noor-khaddar.webp';
   const imageAlt = primaryImage?.alt_text || product.title;
 
   async function handleToggleWishlist(e: React.MouseEvent<HTMLButtonElement>) {
@@ -92,7 +92,7 @@ export function ProductCard({ product, isWishlisted = false }: ProductCardProps)
         </button>
 
         <Link href={`/products/${product.slug}`} style={{ display: 'block', height: '100%' }}>
-          <img src={imageUrl} alt={imageAlt} loading="lazy" />
+          <img src={imageUrl} alt={imageAlt} loading="lazy" decoding="async" />
         </Link>
       </div>
 

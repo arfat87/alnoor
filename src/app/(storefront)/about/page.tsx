@@ -61,7 +61,7 @@ export default async function AboutPage() {
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '32px', alignItems: 'center' }}>
           <div className="hero-arch" style={{ maxWidth: '380px', marginInline: 'auto' }}>
             <img
-              src="/images/hero-winter.png"
+              src="/images/hero-winter.webp"
               alt="ALNOOR Pakistani-style winter khaddar and shawl craftsmanship made in India"
             />
           </div>

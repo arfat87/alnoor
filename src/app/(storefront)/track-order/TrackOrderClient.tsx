@@ -234,7 +234,7 @@ export default function TrackOrderClient({ storeWhatsApp }: { storeWhatsApp: str
                 >
                   <div style={{ display: 'flex', gap: '12px', alignItems: 'center' }}>
                     <img
-                      src={item.image_url || '/images/hero-winter.png'}
+                      src={item.image_url || '/images/hero-winter.webp'}
                       alt={item.title}
                       style={{ width: '48px', height: '64px', objectFit: 'cover', border: '1px solid var(--color-border-cream)' }}
                     />

@@ -75,9 +75,12 @@ export function StorefrontChrome({
   }, []);
 
   useEffect(() => {
-    fetchCart();
-    fetchWishlist();
-  }, [fetchCart, fetchWishlist]);
+    setCartCount(initialCartCount);
+  }, [initialCartCount]);
+
+  useEffect(() => {
+    setWishlistCount(initialWishlistCount);
+  }, [initialWishlistCount]);
 
   useEffect(() => {
     const onCartEvent = (ev: Event) => {

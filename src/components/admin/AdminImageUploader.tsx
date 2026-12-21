@@ -415,7 +415,7 @@ export function AdminImageUploader({
                       setError(null);
                       onChange?.(e.target.value);
                     }}
-                    placeholder="/api/uploads/... or /images/hero-winter.png or https://..."
+                    placeholder="/api/uploads/... or /images/hero-winter.webp or https://..."
                   />
                 )}
               </div>

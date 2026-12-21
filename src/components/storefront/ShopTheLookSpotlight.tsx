@@ -195,7 +195,7 @@ export function ShopTheLookSpotlight({
               <div className="stl-portrait-outline" aria-hidden="true" />
               <div className="stl-portrait-frame">
                 <img
-                  src={config.mainImageUrl || '/images/hero-winter.png'}
+                  src={config.mainImageUrl || '/images/hero-winter.webp'}
                   alt={config.heading || 'ALNOOR Shop the Look ensemble'}
                   loading="eager"
                 />
@@ -280,7 +280,7 @@ export function ShopTheLookSpotlight({
                 className="stl-piece-thumb-link"
               >
                 <img
-                  src={activePiece.resolvedImageUrl || '/images/noor-khaddar.png'}
+                  src={activePiece.resolvedImageUrl || '/images/noor-khaddar.webp'}
                   alt={activePiece.resolvedTitle}
                   loading="eager"
                 />

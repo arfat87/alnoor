@@ -159,7 +159,7 @@ export function WishlistClient({ initialItems }: WishlistClientProps) {
                   style={{ backgroundColor: product.swatch_hex || 'var(--swatch-khaddar)' }}
                 >
                   <img
-                    src={img?.url || '/images/noor-khaddar.png'}
+                    src={img?.url || '/images/noor-khaddar.webp'}
                     alt={img?.alt_text || product.title}
                   />
                 </Link>

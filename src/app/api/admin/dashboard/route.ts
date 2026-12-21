@@ -10,76 +10,119 @@ export async function GET() {
     const { staff } = await requireStaff('dashboard:read');
     const db = getDb();
     const todayPrefix = new Date().toISOString().slice(0, 10);
+    const canReadOrders = hasPermission(staff.role, 'orders:read');
 
-    const todayStats = await db.get<{ orders_count: number; sales_total: number }>(
-      `SELECT
-         COUNT(*) as orders_count,
-         COALESCE(SUM(CASE WHEN status != 'Cancelled' AND payment_status != 'failed' THEN total ELSE 0 END), 0) as sales_total
-       FROM orders
-       WHERE SUBSTR(created_at, 1, 10) = ?`,
-      todayPrefix
-    );
-
-    const overallStats = await db.get<{
-      total_orders: number;
-      total_revenue: number;
-      pending_cod_confirmations: number;
-      pending_shipments: number;
-      rto_count: number;
-      delivered_count: number;
-      shipped_total_count: number;
-    }>(
-      `SELECT
-         COUNT(*) as total_orders,
-         COALESCE(SUM(CASE WHEN status NOT IN ('Cancelled', 'Pending Payment') AND payment_status != 'failed' THEN total ELSE 0 END), 0) as total_revenue,
-         COALESCE(SUM(CASE WHEN status = 'Placed (COD Unconfirmed)' THEN 1 ELSE 0 END), 0) as pending_cod_confirmations,
-         COALESCE(SUM(CASE WHEN status IN ('Confirmed', 'Packed') THEN 1 ELSE 0 END), 0) as pending_shipments,
-         COALESCE(SUM(CASE WHEN status = 'RTO' THEN 1 ELSE 0 END), 0) as rto_count,
-         COALESCE(SUM(CASE WHEN status = 'Delivered' THEN 1 ELSE 0 END), 0) as delivered_count,
-         COALESCE(SUM(CASE WHEN status IN ('Shipped', 'Out for Delivery', 'Delivered', 'RTO', 'Return Requested', 'Return Received', 'Refunded', 'Exchange Sent') THEN 1 ELSE 0 END), 0) as shipped_total_count
-       FROM orders`
-    );
-
-    const paymentSplitRow = await db.get<{
-      cod_orders: number;
-      cod_revenue: number;
-      prepaid_orders: number;
-      prepaid_revenue: number;
-    }>(
-      `SELECT
-         COALESCE(SUM(CASE WHEN payment_method = 'COD' THEN 1 ELSE 0 END), 0) as cod_orders,
-         COALESCE(SUM(CASE WHEN payment_method = 'COD' THEN total ELSE 0 END), 0) as cod_revenue,
-         COALESCE(SUM(CASE WHEN payment_method != 'COD' THEN 1 ELSE 0 END), 0) as prepaid_orders,
-         COALESCE(SUM(CASE WHEN payment_method != 'COD' THEN total ELSE 0 END), 0) as prepaid_revenue
-       FROM orders
-       WHERE status != 'Cancelled' AND payment_status != 'failed'`
-    );
-
-    const stockCounts = await db.get<{ low_stock_count: number; out_of_stock_count: number }>(
-      `SELECT
-         COALESCE(SUM(CASE WHEN is_active = 1 AND stock <= low_stock_threshold THEN 1 ELSE 0 END), 0) as low_stock_count,
-         COALESCE(SUM(CASE WHEN is_active = 1 AND stock = 0 THEN 1 ELSE 0 END), 0) as out_of_stock_count
-       FROM variants`
-    );
-
-    const rawTopProducts = await db.all<{
-      product_id: number;
-      title: string;
-      units_sold: number;
-      revenue: number;
-    }>(
-      `SELECT
-         oi.product_id,
-         oi.title,
-         SUM(oi.quantity) as units_sold,
-         COALESCE(SUM(oi.line_total), 0) as revenue
-       FROM order_items oi
-       JOIN orders o ON o.id = oi.order_id
-       WHERE o.status != 'Cancelled' AND o.payment_status != 'failed'
-       GROUP BY oi.product_id, oi.title
-       ORDER BY units_sold DESC, revenue DESC
-       LIMIT 5`
-    );
+    const [
+      todayStats,
+      overallStats,
+      paymentSplitRow,
+      stockCounts,
+      rawTopProducts,
+      lowStockItems,
+      recentOrders,
+      statusCounts,
+      openReturnsRow,
+      pendingReviewsRow,
+    ] = await Promise.all([
+      db.get<{ orders_count: number; sales_total: number }>(
+        `SELECT
+           COUNT(*) as orders_count,
+           COALESCE(SUM(CASE WHEN status != 'Cancelled' AND payment_status != 'failed' THEN total ELSE 0 END), 0) as sales_total
+         FROM orders
+         WHERE SUBSTR(created_at, 1, 10) = ?`,
+        todayPrefix
+      ),
+      db.get<{
+        total_orders: number;
+        total_revenue: number;
+        pending_cod_confirmations: number;
+        pending_shipments: number;
+        rto_count: number;
+        delivered_count: number;
+        shipped_total_count: number;
+      }>(
+        `SELECT
+           COUNT(*) as total_orders,
+           COALESCE(SUM(CASE WHEN status NOT IN ('Cancelled', 'Pending Payment') AND payment_status != 'failed' THEN total ELSE 0 END), 0) as total_revenue,
+           COALESCE(SUM(CASE WHEN status = 'Placed (COD Unconfirmed)' THEN 1 ELSE 0 END), 0) as pending_cod_confirmations,
+           COALESCE(SUM(CASE WHEN status IN ('Confirmed', 'Packed') THEN 1 ELSE 0 END), 0) as pending_shipments,
+           COALESCE(SUM(CASE WHEN status = 'RTO' THEN 1 ELSE 0 END), 0) as rto_count,
+           COALESCE(SUM(CASE WHEN status = 'Delivered' THEN 1 ELSE 0 END), 0) as delivered_count,
+           COALESCE(SUM(CASE WHEN status IN ('Shipped', 'Out for Delivery', 'Delivered', 'RTO', 'Return Requested', 'Return Received', 'Refunded', 'Exchange Sent') THEN 1 ELSE 0 END), 0) as shipped_total_count
+         FROM orders`
+      ),
+      db.get<{
+        cod_orders: number;
+        cod_revenue: number;
+        prepaid_orders: number;
+        prepaid_revenue: number;
+      }>(
+        `SELECT
+           COALESCE(SUM(CASE WHEN payment_method = 'COD' THEN 1 ELSE 0 END), 0) as cod_orders,
+           COALESCE(SUM(CASE WHEN payment_method = 'COD' THEN total ELSE 0 END), 0) as cod_revenue,
+           COALESCE(SUM(CASE WHEN payment_method != 'COD' THEN 1 ELSE 0 END), 0) as prepaid_orders,
+           COALESCE(SUM(CASE WHEN payment_method != 'COD' THEN total ELSE 0 END), 0) as prepaid_revenue
+         FROM orders
+         WHERE status != 'Cancelled' AND payment_status != 'failed'`
+      ),
+      db.get<{ low_stock_count: number; out_of_stock_count: number }>(
+        `SELECT
+           COALESCE(SUM(CASE WHEN is_active = 1 AND stock <= low_stock_threshold THEN 1 ELSE 0 END), 0) as low_stock_count,
+           COALESCE(SUM(CASE WHEN is_active = 1 AND stock = 0 THEN 1 ELSE 0 END), 0) as out_of_stock_count
+         FROM variants`
+      ),
+      db.all<{
+        product_id: number;
+        title: string;
+        units_sold: number;
+        revenue: number;
+      }>(
+        `SELECT
+           oi.product_id,
+           oi.title,
+           SUM(oi.quantity) as units_sold,
+           COALESCE(SUM(oi.line_total), 0) as revenue
+         FROM order_items oi
+         JOIN orders o ON o.id = oi.order_id
+         WHERE o.status != 'Cancelled' AND o.payment_status != 'failed'
+         GROUP BY oi.product_id, oi.title
+         ORDER BY units_sold DESC, revenue DESC
+         LIMIT 5`
+      ),
+      db.all(
+        `SELECT
+           v.id as variant_id,
+           v.product_id,
+           p.title,
+           v.size,
+           v.sku,
+           v.stock,
+           v.low_stock_threshold
+         FROM variants v
+         JOIN products p ON p.id = v.product_id
+         WHERE v.is_active = 1 AND v.stock <= v.low_stock_threshold
+         ORDER BY v.stock ASC, v.id ASC
+         LIMIT 10`
+      ),
+      // M1: Only expose recentOrders with customer PII to roles having orders:read
+      canReadOrders
+        ? db.all(
+            `SELECT id, order_number, customer_name, customer_phone, shipping_city, status, payment_method, payment_status, total, created_at
+             FROM orders
+             ORDER BY created_at DESC, id DESC
+             LIMIT 8`
+          )
+        : Promise.resolve([]),
+      db.all<{ status: string; count: number }>(
+        'SELECT status, COUNT(*) as count FROM orders GROUP BY status'
+      ),
+      db.get<{ c: number }>(
+        "SELECT COUNT(*) as c FROM returns WHERE status IN ('requested', 'approved', 'received')"
+      ),
+      db.get<{ c: number }>(
+        'SELECT COUNT(*) as c FROM reviews WHERE is_approved = 0'
+      ),
+    ]);
 
     const topProducts = rawTopProducts.map((p) => ({
       ...p,
@@ -87,44 +130,7 @@ export async function GET() {
       revenue: round2(Number(p.revenue || 0)),
     }));
 
-    const lowStockItems = await db.all(
-      `SELECT
-         v.id as variant_id,
-         v.product_id,
-         p.title,
-         v.size,
-         v.sku,
-         v.stock,
-         v.low_stock_threshold
-       FROM variants v
-       JOIN products p ON p.id = v.product_id
-       WHERE v.is_active = 1 AND v.stock <= v.low_stock_threshold
-       ORDER BY v.stock ASC, v.id ASC
-       LIMIT 10`
-    );
-
-    // M1: Only expose recentOrders with customer PII to roles having orders:read
-    const recentOrders = hasPermission(staff.role, 'orders:read')
-      ? await db.all(
-          `SELECT id, order_number, customer_name, customer_phone, shipping_city, status, payment_method, payment_status, total, created_at
-           FROM orders
-           ORDER BY created_at DESC, id DESC
-           LIMIT 8`
-        )
-      : [];
-
-    const statusCounts = await db.all<{ status: string; count: number }>(
-      'SELECT status, COUNT(*) as count FROM orders GROUP BY status'
-    );
-
-    const openReturnsRow = await db.get<{ c: number }>(
-      "SELECT COUNT(*) as c FROM returns WHERE status IN ('requested', 'approved', 'received')"
-    );
     const openReturnsCount = Number(openReturnsRow?.c ?? 0);
-
-    const pendingReviewsRow = await db.get<{ c: number }>(
-      'SELECT COUNT(*) as c FROM reviews WHERE is_approved = 0'
-    );
     const pendingReviewsCount = Number(pendingReviewsRow?.c ?? 0);
 
     const rtoDenominator = Math.max(1, Number(overallStats?.shipped_total_count || 0));
